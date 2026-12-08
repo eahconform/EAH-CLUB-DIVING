@@ -1,0 +1,4969 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#071728">
+
+<meta name="description" content="EAH Diving : découvrez les disciplines du plongeon, les vidéos, les blazons, les performances et les spots.">
+
+<title>EAH DIVING — L'univers du plongeon</title>
+
+<style>
+
+:root{
+  color-scheme:dark;
+  --bg:#06101e;
+  --panel:#0c1a2a;
+  --text:#f2f7ff;
+  --muted:#a8b9cc;
+  --blue:#8fd7ff;
+  --border:#ffffff25;
+  --max:1240px;
+}
+
+*{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:95px;
+}
+
+body{
+  margin:0;
+  background:
+    linear-gradient(180deg,#040b15b0,#071321ee 70%,#060f1c),
+    url('accueil.webp') center top/cover fixed;
+  font:16px/1.6 system-ui,Arial,sans-serif;
+  color:var(--text);
+  min-height:100vh;
+}
+
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible{
+  outline:2px solid #8fd7ff;
+  outline-offset:4px;
+}
+
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+
+.top{
+  height:83px;
+  position:sticky;
+  top:0;
+  z-index:8;
+  background:#06101df5;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 max(4vw,20px);
+  gap:25px;
+}
+
+.brand{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  line-height:1;
+  flex-shrink:0;
+}
+
+.brand-main{
+  font-family:Georgia,serif;
+  font-size:33px;
+  letter-spacing:4px;
+  color:#e3efff;
+}
+
+.brand-main span{color:#b4d7f0}
+
+.brand-sub{
+  font-size:10px;
+  letter-spacing:7px;
+  margin-left:6px;
+  color:#c5d6e8;
+}
+
+.top nav{
+  display:flex;
+  gap:clamp(14px,2.1vw,32px);
+  align-items:center;
+}
+
+.top nav a{
+  font-size:13px;
+  font-weight:650;
+  color:#b9c9dc;
+  padding:28px 0;
+  white-space:nowrap;
+  position:relative;
+}
+
+.top nav a:hover,
+.top nav a[aria-current=page]{
+  color:#fff;
+}
+
+.top nav a[aria-current=page]::after{
+  content:'';
+  position:absolute;
+  bottom:15px;
+  left:0;
+  right:0;
+  height:2px;
+  background:#91d9ff;
+}
+
+.header-cta{
+  font-size:13px;
+  border:1px solid #9ed5ff65;
+  padding:10px 18px;
+  border-radius:4px;
+  white-space:nowrap;
+}
+
+.header-cta span{
+  color:var(--blue);
+  margin-left:10px;
+}
+
+.menu-toggle{
+  display:none;
+  background:transparent;
+  color:white;
+  border:1px solid var(--border);
+  padding:6px 12px;
+  border-radius:4px;
+}
+
+.wrap{
+  width:min(var(--max),92%);
+  margin:auto;
+}
+
+.page{
+  min-height:74vh;
+  padding-bottom:72px;
+}
+
+.hero{
+  min-height:610px;
+  display:flex;
+  align-items:center;
+  background:
+    linear-gradient(
+      90deg,
+      #030b16ee 0%,
+      #041425ab 37%,
+      #05192a1c 78%
+    ),
+    linear-gradient(
+      0deg,
+      #071321 0%,
+      transparent 23%
+    ),
+    url('accueil.webp') center/cover no-repeat;
+}
+
+.hero-inner{
+  width:min(var(--max),92%);
+  margin:auto;
+  padding:75px 0 42px;
+}
+
+.eyebrow{
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:2.7px;
+  color:var(--blue);
+  text-transform:uppercase;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.eyebrow i{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#a7e2ff;
+  box-shadow:0 0 15px #8bd1ff;
+}
+
+.hero h1,
+.page-head h1{
+  font-size:clamp(55px,9vw,116px);
+  line-height:.98;
+  font-weight:720;
+  letter-spacing:-.065em;
+  margin:28px 0;
+}
+
+.hero h1 em{
+  font-family:Georgia,serif;
+  font-weight:400;
+  color:#b8e4ff;
+  letter-spacing:-.065em;
+}
+
+.hero p,
+.page-head p{
+  font-size:clamp(16px,2vw,20px);
+  color:#c3d1e2;
+  max-width:550px;
+}
+
+.actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+
+.btn{
+  border-radius:5px;
+  padding:13px 20px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  font-weight:730;
+  font-size:13px;
+  line-height:1.5;
+  border:1px solid transparent;
+  min-height:46px;
+}
+
+.primary{
+  background:#d5ecff;
+  color:#071522;
+  border-color:#d5ecff;
+}
+
+.primary:hover{background:#fff}
+
+.ghost{
+  border-color:#b4d9f36b;
+  background:#08172799;
+  color:#e4f2ff;
+}
+
+.ghost:hover{background:#18354c}
+
+.hero-index{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  color:#a8bdd1;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:76px;
+}
+
+.line{
+  width:60px;
+  height:1px;
+  background:#9bd6f9;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--border);
+  background:#081726e8;
+  border-radius:8px;
+  margin-top:-22px;
+  position:relative;
+}
+
+.stats div{
+  padding:21px 30px;
+  border-right:1px solid var(--border);
+}
+
+.stats div:last-child{border:0}
+
+.stats strong{
+  font-size:32px;
+  font-weight:550;
+  display:block;
+  line-height:1.2;
+  color:#e5f4ff;
+}
+
+.stats span{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  margin:64px 0 24px;
+}
+
+h2{
+  font-size:clamp(25px,3.8vw,42px);
+  line-height:1.12;
+  letter-spacing:-.035em;
+  margin:10px 0;
+}
+
+.text-link{
+  color:var(--blue);
+  font-size:13px;
+  white-space:nowrap;
+}
+
+.discipline-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.tile{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  min-height:260px;
+  overflow:hidden;
+  text-align:left;
+  background:#0d2236;
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:white;
+  padding:22px;
+  isolation:isolate;
+}
+
+.tile img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+  transition:transform .35s;
+}
+
+.tile::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(
+    0deg,
+    #020a16fa 3%,
+    #06142455 70%,
+    #06142422
+  );
+}
+
+.tile:hover img{transform:scale(1.045)}
+
+.tile .num{
+  font-size:11px;
+  letter-spacing:2px;
+  color:var(--blue);
+}
+
+.tile strong{
+  font-size:22px;
+  line-height:1.15;
+  margin:7px 0;
+}
+
+.tile .arrow{
+  color:var(--blue);
+  font-size:18px;
+  margin-top:5px;
+}
+
+.feature{
+  display:grid;
+  grid-template-columns:1.25fr 1fr;
+  gap:28px;
+  align-items:center;
+  background:#0b1c2bbf;
+  border:1px solid var(--border);
+  border-radius:8px;
+  overflow:hidden;
+  margin-top:54px;
+}
+
+.feature img{
+  width:100%;
+  min-height:220px;
+  object-fit:cover;
+}
+
+.feature>div{
+  padding:28px 28px 28px 0;
+}
+
+.feature p,
+.small-note{
+  color:var(--muted);
+}
+
+.page-head{
+  padding:70px 4% 42px;
+  max-width:calc(var(--max) + 8%);
+  margin:0 auto 25px;
+  min-height:250px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  border-radius:0 0 12px 12px;
+  background:
+    linear-gradient(90deg,#04101de8,#06132145),
+    var(--header-photo,url('accueil.webp'))
+    center 44%/cover no-repeat,
+    url('accueil.webp') center/cover no-repeat;
+}
+
+.page-head h1{
+  font-size:clamp(48px,7vw,85px);
+  line-height:1.04;
+  margin:14px 0;
+}
+
+.page-head h1 span{color:var(--blue)}
+
+.page-head p{
+  max-width:680px;
+  text-shadow:0 1px 5px #000;
+}
+
+/* PHOTOS D'ENTETE DANS GITHUB */
+
+#videos{
+  --header-photo:url('videos.webp');
+}
+
+#blazons{
+  --header-photo:url('blazons.webp');
+}
+
+#grading{
+  --header-photo:url('grading.webp');
+}
+
+#disciplines{
+  --header-photo:url('disciplines.webp');
+}
+
+#population{
+  --header-photo:url('population.webp');
+}
+
+#spots{
+  --header-photo:url('spots.webp');
+}
+
+.filters{
+  display:flex;
+  align-items:end;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:20px;
+  background:#0a1a2bee;
+  border:1px solid var(--border);
+  border-radius:8px;
+}
+
+.filters label{
+  flex:1;
+  min-width:190px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  font-size:12px;
+  color:#c8d8e9;
+  font-weight:650;
+}
+
+input,select,textarea{
+  width:100%;
+  min-height:46px;
+  border:1px solid #7fabc545;
+  background:#061321;
+  color:#f1f7ff;
+  border-radius:5px;
+  padding:10px 12px;
+}
+
+input::placeholder{
+  color:#92a4b9;
+}
+
+textarea{
+  resize:vertical;
+}
+
+.count{
+  color:var(--muted);
+  font-size:13px;
+  margin:18px 0;
+}
+
+.media-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.media-card{
+  border:1px solid var(--border);
+  border-radius:8px;
+  overflow:hidden;
+  background:#0b1a2a;
+  text-align:left;
+  color:var(--text);
+  padding:0;
+  display:block;
+  width:100%;
+  font:inherit;
+}
+
+.media-card:hover{
+  border-color:#8fd7ff99;
+}
+
+.media-image{
+  position:relative;
+  aspect-ratio:16/10;
+  overflow:hidden;
+  background:#0d243c;
+}
+
+.media-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.play{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  border:1px solid #d5ecffb0;
+  border-radius:50%;
+  width:52px;
+  height:52px;
+  display:grid;
+  place-items:center;
+  background:#04101dbb;
+  color:#fff;
+  font-size:22px;
+}
+
+.media-body{
+  padding:18px;
+}
+
+.media-body strong{
+  font-size:19px;
+  display:block;
+  line-height:1.25;
+}
+
+.media-body p{
+  color:var(--muted);
+  font-size:13px;
+  margin:8px 0 0;
+}
+
+.tag{
+  color:var(--blue);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:1.3px;
+  font-weight:750;
+  display:block;
+  margin-bottom:8px;
+}
+
+.empty{
+  grid-column:1/-1;
+  border:1px dashed #89b7d34d;
+  background:#091827b0;
+  border-radius:8px;
+  padding:35px;
+  text-align:center;
+  color:#b9c9dc;
+}
+
+.empty strong{
+  color:white;
+  display:block;
+  margin-bottom:5px;
+}
+
+.blazon-banner{
+  width:100%;
+  max-height:460px;
+  object-fit:contain;
+  background:#061321;
+  border:1px solid var(--border);
+  border-radius:8px;
+}
+
+.blazon-grid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:12px;
+  margin:25px 0;
+}
+
+.blazon-card{
+  background:#0b1a2a;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:14px 8px;
+  text-align:center;
+  font:inherit;
+}
+
+.blazon-card img{
+  width:110px;
+  margin:0 auto 6px;
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:50%;
+}
+
+.blazon-card strong{
+  display:block;
+}
+
+.blazon-card small{
+  color:var(--muted);
+}
+
+.blazon-crop{
+  width:110px;
+  height:110px;
+  margin:0 auto 6px;
+  border-radius:50%;
+  overflow:hidden;
+  position:relative;
+  background:#071321;
+}
+
+.blazon-crop img{
+  position:absolute;
+  max-width:none!important;
+  margin:0!important;
+  border-radius:0!important;
+  aspect-ratio:auto!important;
+  object-fit:fill!important;
+}
+
+.dialog-image.blazon-crop{
+  width:min(300px,85%);
+  height:auto;
+  aspect-ratio:1;
+  margin:20px auto;
+  border-radius:50%;
+  overflow:hidden;
+  position:relative;
+}
+
+.discipline-detail{
+  margin-top:24px;
+  padding:28px;
+  border:1px solid var(--border);
+  background:#0b1a2a;
+  border-radius:8px;
+}
+
+.discipline-detail p{
+  color:var(--muted);
+}
+
+.safety{
+  border-left:3px solid #a4dfff;
+  background:#0b1c2d;
+  padding:18px;
+  margin-top:28px;
+  color:#c0d0e0;
+  font-size:14px;
+}
+
+footer{
+  border-top:1px solid var(--border);
+  background:#050e19;
+}
+
+.footer-inner{
+  display:flex;
+  gap:25px;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  padding:32px 0;
+  color:var(--muted);
+  font-size:12px;
+}
+
+dialog{
+  border:1px solid #6c99b65c;
+  background:#0a1929;
+  color:var(--text);
+  width:min(760px,94vw);
+  max-height:90dvh;
+  border-radius:12px;
+  padding:0;
+  overflow:auto;
+}
+
+dialog::backdrop{
+  background:#020811db;
+}
+
+.dialog-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  background:#0a1929;
+  z-index:1;
+  padding:12px 20px;
+  border-bottom:1px solid var(--border);
+  color:var(--blue);
+  font-size:11px;
+  letter-spacing:1.5px;
+}
+
+.close{
+  background:transparent;
+  color:white;
+  border:0;
+  font-size:32px;
+  line-height:1;
+}
+
+.dialog-body{
+  padding:24px;
+}
+
+.dialog-body p{
+  white-space:pre-line;
+  color:#c3d1e2;
+}
+
+.dialog-image{
+  width:100%;
+  max-height:390px;
+  object-fit:contain;
+  background:#05111e;
+}
+
+.video-frame{
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+  display:block;
+  background:#000;
+}
+
+.dialog-body .btn{
+  margin-top:12px;
+}
+
+.small-note{
+  font-size:13px;
+}
+
+.metadata{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:14px 0;
+}
+
+.metadata span{
+  padding:6px 10px;
+  background:#142b40;
+  border-radius:4px;
+  color:#d4e5f5;
+  font-size:13px;
+}
+
+#data-status{
+  position:fixed;
+  bottom:12px;
+  right:12px;
+  background:#163147;
+  border:1px solid #6f9fc0;
+  padding:12px;
+  border-radius:6px;
+  font-size:13px;
+  max-width:90vw;
+  z-index:10;
+}
+
+.extra-block{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+  background:#0a1a2bee;
+  border:1px solid var(--border);
+  padding:24px;
+  margin-top:24px;
+  border-radius:8px;
+  align-items:center;
+}
+
+.extra-block img{
+  max-height:360px;
+  width:100%;
+  object-fit:cover;
+  border-radius:6px;
+}
+
+.extra-block div:only-child{
+  grid-column:1/-1;
+}
+
+.extra-block p{
+  white-space:pre-wrap;
+  color:var(--muted);
+}
+
+.profile-panel{
+  max-width:740px;
+  margin:auto;
+  background:#0a1a2bf5;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:clamp(20px,4vw,36px);
+}
+
+.profile-panel>img{
+  width:110px;
+  height:110px;
+  object-fit:cover;
+  border-radius:50%;
+  border:2px solid #8fd7ff;
+}
+
+.profile-panel>p{
+  color:var(--muted);
+  white-space:pre-wrap;
+}
+
+.profile-panel .btn{
+  margin:8px 8px 0 0;
+}
+
+.activation{
+  display:grid;
+  gap:16px;
+}
+
+.activation label{
+  display:grid;
+  gap:6px;
+  font-size:14px;
+  color:#c5d6e8;
+}
+
+.activation .check{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+}
+
+.activation .check input{
+  width:18px;
+  height:18px;
+  min-height:0;
+  flex-shrink:0;
+  margin:4px 0;
+}
+
+.activation a{
+  color:var(--blue);
+  text-decoration:underline;
+}
+
+.grading-examples{
+  grid-template-columns:repeat(3,1fr);
+  margin:24px 0;
+}
+
+.form-message{
+  color:#c3e6ff;
+  margin:0;
+}
+
+
+/************************************************************
+ * VERSION TABLETTE
+ ************************************************************/
+
+@media(max-width:950px){
+
+  .top{gap:12px}
+  .header-cta{display:none}
+
+  .discipline-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .media-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .blazon-grid{
+    grid-template-columns:repeat(4,1fr);
+  }
+
+}
+
+
+/************************************************************
+ * VERSION MOBILE
+ ************************************************************/
+
+@media(max-width:780px){
+
+  .top{height:68px}
+
+  .menu-toggle{display:block}
+
+  .top nav{
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    right:0;
+    background:#061321;
+    padding:10px 4%;
+    border-bottom:1px solid var(--border);
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+  }
+
+  .top nav.open{display:flex}
+
+  .top nav a{padding:12px}
+
+  .top nav a[aria-current=page]::after{
+    display:none;
+  }
+
+  .extra-block{
+    grid-template-columns:1fr;
+  }
+
+}
+
+@media(max-width:650px){
+
+  body{
+    background-attachment:scroll;
+    background-size:auto 100vh;
+  }
+
+  .hero{
+    min-height:530px;
+    background-position:60% center;
+  }
+
+  .hero-inner{
+    padding:58px 0 28px;
+  }
+
+  .hero h1{
+    font-size:clamp(56px,13vw,78px);
+  }
+
+  .hero-index{margin-top:45px}
+
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .stats div{
+    padding:16px;
+    border-bottom:1px solid var(--border);
+  }
+
+  .stats div:nth-child(2){
+    border-right:0;
+  }
+
+  .stats div:nth-child(3){
+    border-bottom:0;
+  }
+
+  .section-heading{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:8px;
+    margin-top:42px;
+  }
+
+  .tile{
+    min-height:210px;
+    padding:14px;
+  }
+
+  .tile strong{font-size:18px}
+
+  .feature{
+    grid-template-columns:1fr;
+    gap:0;
+  }
+
+  .feature>div{padding:20px}
+  .feature img{min-height:0}
+
+  .media-grid{
+    grid-template-columns:1fr;
+  }
+
+  .blazon-grid{
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+  }
+
+  .blazon-card{padding:10px 4px}
+
+  .blazon-card img{width:85px}
+
+  .blazon-card .blazon-crop{
+    width:78px;
+    height:78px;
+  }
+
+  .page-head{
+    padding:42px 4% 25px;
+    min-height:205px;
+  }
+
+  .filters label{min-width:100%}
+
+  .filters .btn{flex:1}
+
+  .footer-inner{
+    justify-content:center;
+    text-align:center;
+    gap:15px;
+  }
+
+  .footer-inner p{
+    width:100%;
+    margin:0;
+  }
+
+  .page{padding-bottom:42px}
+
+  .grading-examples{
+    grid-template-columns:repeat(3,1fr);
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  html{scroll-behavior:auto}
+
+  *{transition:none!important}
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     MENU PRINCIPAL
+====================================================== -->
+
+<header class="top">
+
+  <a class="brand" href="#accueil"
+    aria-label="EAH Diving, accueil">
+
+    <span class="brand-main">
+      E<span>Λ</span>H
+    </span>
+
+    <span class="brand-sub">DIVING</span>
+
+  </a>
+
+  <button
+    class="menu-toggle"
+    aria-expanded="false"
+    aria-controls="nav"
+    aria-label="Ouvrir le menu">
+
+    ☰
+
+  </button>
+
+  <nav id="nav" aria-label="Navigation principale">
+
+    <a href="#accueil">Accueil</a>
+    <a href="#videos">Vidéos</a>
+    <a href="#blazons">Blazons</a>
+    <a href="#grading">Grading</a>
+    <a href="#population">Population</a>
+    <a href="#disciplines">Disciplines</a>
+    <a href="#spots">Spots</a>
+
+  </nav>
+
+  <a class="header-cta" href="#videos">
+
+    Explorer <span>↗</span>
+
+  </a>
+
+</header>
+
+
+<main id="contenu">
+
+
+<!-- =====================================================
+     PAGE ACCUEIL
+====================================================== -->
+
+<section id="accueil" class="page" data-page>
+
+  <div class="hero">
+
+    <div class="hero-inner">
+
+      <div class="eyebrow">
+
+        <i></i>
+
+        L’UNIVERS DU PLONGEON
+
+      </div>
+
+      <h1>
+
+        Au-delà<br>
+        de <em>l’impact.</em>
+
+      </h1>
+
+      <p>
+
+        Explorez les disciplines,
+        découvrez les performances
+        et partagez la passion du plongeon.
+
+      </p>
+
+      <div class="actions">
+
+        <a class="btn primary" href="#disciplines">
+
+          Découvrir les disciplines ↗
+
+        </a>
+
+        <a class="btn ghost" href="#videos">
+
+          ▷ Voir les vidéos
+
+        </a>
+
+      </div>
+
+      <div class="hero-index">
+
+        <span>01 — 04</span>
+        <span class="line"></span>
+        <span>EAH DIVING / EXPLORE</span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="wrap home-content">
+
+    <div class="stats">
+
+      <div>
+        <strong>04</strong>
+        <span>Disciplines</span>
+      </div>
+
+      <div>
+        <strong>11</strong>
+        <span>Blazons</span>
+      </div>
+
+      <div>
+        <strong id="stat-videos">—</strong>
+        <span>Vidéos publiées</span>
+      </div>
+
+      <div>
+        <strong id="stat-spots">—</strong>
+        <span>Spots publiés</span>
+      </div>
+
+    </div>
+
+
+    <div class="section-heading">
+
+      <div>
+
+        <div class="eyebrow">
+          01 / EXPLORER
+        </div>
+
+        <h2>
+          Un univers. Quatre disciplines.
+        </h2>
+
+      </div>
+
+      <a class="text-link" href="#disciplines">
+
+        Toutes les disciplines ↗
+
+      </a>
+
+    </div>
+
+    <div
+      id="home-disciplines"
+      class="discipline-grid">
+    </div>
+
+
+    <div class="feature">
+
+      <img
+        src="blazons.webp"
+        alt="Les onze blazons EAH Diving"
+        loading="lazy">
+
+      <div>
+
+        <div class="eyebrow">
+          02 / PROGRESSION
+        </div>
+
+        <h2>Chaque étape compte.</h2>
+
+        <p>
+
+          Du Blanc au Titan,
+          découvrez l’univers des blazons EAH Diving.
+
+        </p>
+
+        <a class="btn ghost" href="#blazons">
+
+          Explorer les blazons ↗
+
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="section-heading">
+
+      <div>
+
+        <div class="eyebrow">
+          03 / MÉDIATHÈQUE
+        </div>
+
+        <h2>Dernières vidéos</h2>
+
+      </div>
+
+      <a class="text-link" href="#videos">
+
+        Toutes les vidéos ↗
+
+      </a>
+
+    </div>
+
+    <div id="home-videos" class="media-grid"></div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     PAGE VIDEOS
+====================================================== -->
+
+<section id="videos" class="page" data-page hidden>
+
+  <div class="page-head">
+
+    <div class="eyebrow">
+      EAH / MÉDIATHÈQUE
+    </div>
+
+    <h1>Vidéos<span>.</span></h1>
+
+    <p>
+
+      Plongeons, performances,
+      découvertes et moments à partager.
+
+    </p>
+
+  </div>
+
+  <div class="wrap">
+
+    <div class="filters">
+
+      <label>
+
+        Rechercher
+
+        <input
+          id="video-search"
+          type="search"
+          placeholder="Titre, plongeur, code…">
+
+      </label>
+
+      <label>
+
+        Discipline
+
+        <select id="video-discipline"></select>
+
+      </label>
+
+    </div>
+
+    <p
+      class="count"
+      id="video-count"
+      aria-live="polite">
+    </p>
+
+    <div class="media-grid" id="video-grid"></div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     PAGE BLAZONS
+====================================================== -->
+
+<section id="blazons" class="page" data-page hidden>
+
+  <div class="page-head">
+
+    <div class="eyebrow">
+      EAH / PROGRESSION
+    </div>
+
+    <h1>Les blazons<span>.</span></h1>
+
+    <p>
+
+      Onze niveaux, du Blanc au Titan.
+      Découvrez les différentes étapes de progression EAH.
+
+    </p>
+
+  </div>
+
+  <div class="wrap">
+
+    <img
+      class="blazon-banner"
+      src="blazons.webp"
+      alt="Les onze blazons EAH Diving">
+
+    <div id="blazon-grid" class="blazon-grid"></div>
+
+    <p class="small-note">
+
+      Les conditions de validation peuvent être renseignées
+      dans le catalogue administrateur.
+
+      Les blazons EAH ne constituent pas
+      une certification officielle fédérale.
+
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     PAGE POPULATION
+====================================================== -->
+
+<section id="population" class="page" data-page hidden>
+
+  <div class="page-head">
+
+    <div class="eyebrow">
+      EAH / PERFORMANCES
+    </div>
+
+    <h1>Population<span>.</span></h1>
+
+    <p>
+
+      Explorez les performances publiées
+      par plongeur, discipline ou figure.
+
+    </p>
+
+  </div>
+
+  <div class="wrap">
+
+    <form class="filters" id="population-form">
+
+      <label>
+
+        Nom ou prénom
+
+        <input
+          id="person-search"
+          type="search"
+          placeholder="Ex. Alex Martin">
+
+      </label>
+
+      <label>
+
+        Nom ou code du plongeon
+
+        <input
+          id="dive-search"
+          type="search"
+          placeholder="Ex. 5152B">
+
+      </label>
+
+      <label>
+
+        Discipline
+
+        <select id="population-discipline"></select>
+
+      </label>
+
+      <button class="btn primary" type="submit">
+
+        Rechercher
+
+      </button>
+
+      <button class="btn ghost" type="reset">
+
+        Réinitialiser
+
+      </button>
+
+    </form>
+
+    <p
+      id="population-count"
+      class="count"
+      aria-live="polite">
+    </p>
+
+    <div
+      class="media-grid"
+      id="population-grid">
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     PAGE DISCIPLINES
+====================================================== -->
+
+<section id="disciplines" class="page" data-page hidden>
+
+  <div class="page-head">
+
+    <div class="eyebrow">
+      EAH / PRATIQUES
+    </div>
+
+    <h1>Disciplines<span>.</span></h1>
+
+    <p>
+
+      Quatre expressions du plongeon.
+      Choisissez celle que vous souhaitez explorer.
+
+    </p>
+
+  </div>
+
+  <div class="wrap">
+
+    <div
+      id="discipline-grid"
+      class="discipline-grid">
+    </div>
+
+    <div
+      id="discipline-detail"
+      class="discipline-detail"
+      hidden>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     PAGE SPOTS
+====================================================== -->
+
+<section id="spots" class="page" data-page hidden>
+
+  <div class="page-head">
+
+    <div class="eyebrow">
+      EAH / EXPLORATION
+    </div>
+
+    <h1>Les spots<span>.</span></h1>
+
+    <p>
+
+      Découvrez les lieux, les paysages
+      et les informations utiles avant toute pratique.
+
+    </p>
+
+  </div>
+
+  <div class="wrap">
+
+    <div class="filters">
+
+      <label>
+
+        Rechercher un spot
+
+        <input
+          id="spot-search"
+          type="search"
+          placeholder="Nom, ville, région…">
+
+      </label>
+
+    </div>
+
+    <p
+      class="count"
+      id="spot-count"
+      aria-live="polite">
+    </p>
+
+    <div id="spot-grid" class="media-grid"></div>
+
+    <aside class="safety">
+
+      <strong>La sécurité avant tout.</strong>
+
+      Une fiche spot n’est ni une autorisation de sauter
+      ni une garantie de sécurité.
+
+      Vérifiez la réglementation locale,
+      les conditions, la profondeur
+      et l’encadrement adapté.
+
+    </aside>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     PAGE GRADING
+====================================================== -->
+
+<section id="grading" class="page" data-page hidden>
+
+  <div class="page-head">
+
+    <div class="eyebrow">
+      EAH / MÉTHODE
+    </div>
+
+    <h1>Le grading<span>.</span></h1>
+
+    <p>
+
+      Une lecture structurée du plongeon
+      en trois critères complémentaires.
+
+    </p>
+
+  </div>
+
+  <div class="wrap">
+
+    <div id="grading-grid" class="media-grid"></div>
+
+    <div class="discipline-detail" id="grading-rule">
+
+      <div class="eyebrow">
+        NOTE FINALE
+      </div>
+
+      <h2>
+        Le critère le plus faible compte.
+      </h2>
+
+      <p>
+
+        La note EAH est le minimum des trois critères.
+
+        Si ce minimum apparaît une seule fois,
+        un bonus de 0,5 est ajouté.
+
+      </p>
+
+      <div class="stats grading-examples">
+
+        <div>
+
+          <strong>8,5</strong>
+
+          <span>D 9 / T 9 / E 8</span>
+
+        </div>
+
+        <div>
+
+          <strong>8</strong>
+
+          <span>D 8 / T 8 / E 9</span>
+
+        </div>
+
+        <div>
+
+          <strong>6</strong>
+
+          <span>D 7 / T 6 / E 6</span>
+
+        </div>
+
+      </div>
+
+      <p class="small-note">
+
+        Méthode interne EAH Diving,
+        distincte du système de notation fédéral.
+
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     PAGE PROFIL NFC
+====================================================== -->
+
+<section id="profil" class="page" data-page hidden>
+
+  <div class="page-head">
+
+    <div class="eyebrow">
+      EAH / PASSEPORT NFC
+    </div>
+
+    <h1>Mon profil<span>.</span></h1>
+
+    <p>
+
+      Votre carte connectée
+      et votre parcours EAH Diving.
+
+    </p>
+
+  </div>
+
+  <div class="wrap" id="profile-content"></div>
+
+</section>
+
+
+<!-- =====================================================
+     CONFIDENTIALITE
+====================================================== -->
+
+<section
+  id="confidentialite"
+  class="page"
+  data-page
+  hidden>
+
+  <div class="page-head">
+
+    <div class="eyebrow">
+      EAH / INFORMATIONS
+    </div>
+
+    <h1>Confidentialité<span>.</span></h1>
+
+    <p>
+
+      Informations relatives au fonctionnement
+      des profils et aux contenus externes.
+
+    </p>
+
+  </div>
+
+  <div class="wrap">
+
+    <div class="discipline-detail">
+
+      <p>
+
+        Votre carte contient un lien personnel.
+
+        Toute personne en possession de ce lien
+        peut consulter le profil associé.
+
+        Ne partagez pas ce lien si vous souhaitez
+        limiter la consultation de votre profil.
+
+      </p>
+
+      <p>
+
+        La publication dans la population est facultative
+        et soumise à votre accord et à la validation EAH.
+
+        Pour retirer votre accord, rectifier ou supprimer
+        votre profil, contactez EAH.
+
+      </p>
+
+      <p>
+
+        Les vidéos externes sont chargées à votre demande.
+
+        Leurs fournisseurs peuvent traiter
+        des données de connexion.
+
+      </p>
+
+      <p>
+
+        Contact :
+
+        <a href="mailto:goin.eah@gmail.com">
+
+          goin.eah@gmail.com
+
+        </a>
+
+      </p>
+
+      <p class="small-note">
+
+        Informations à compléter par le responsable
+        du site avant ouverture au public.
+
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<!-- =====================================================
+     PIED DE PAGE
+====================================================== -->
+
+<footer>
+
+  <div class="wrap footer-inner">
+
+    <a class="brand" href="#accueil">
+
+      <span class="brand-main">
+        E<span>Λ</span>H
+      </span>
+
+      <span class="brand-sub">DIVING</span>
+
+    </a>
+
+    <p>
+
+      Explorer. Comprendre. Progresser.
+
+      ·
+
+      <a href="#confidentialite">
+
+        Confidentialité
+
+      </a>
+
+      ·
+
+      <a href="mailto:goin.eah@gmail.com">
+
+        Contact
+
+      </a>
+
+    </p>
+
+    <span>
+
+      © <span id="year">2026</span> EAH Diving
+
+    </span>
+
+  </div>
+
+</footer>
+
+
+<!-- =====================================================
+     FENETRE INTERACTIVE
+====================================================== -->
+
+<dialog id="detail-dialog">
+
+  <div class="dialog-bar">
+
+    <span>EAH DIVING / EXPLORER</span>
+
+    <button class="close" aria-label="Fermer">
+
+      ×
+
+    </button>
+
+  </div>
+
+  <div id="dialog-content"></div>
+
+</dialog>
+
+<div id="data-status" role="status" hidden></div>
+
+
+<script>
+
+/************************************************************
+ * 1. CONFIGURATION DU SITE
+ ************************************************************/
+
+window.EAH_CONFIG = {
+
+  apiUrl: ''
+
+};
+
+/*
+ * INSERER ICI VOTRE NOUVEAU LIEN APPS SCRIPT.
+ *
+ * Exemple :
+ *
+ * apiUrl:
+ * 'https://script.google.com/macros/s/XXXXX/exec'
+ *
+ * Ne jamais ajouter les tokens NFC dans ce code.
+ */
+
+const $=s=>document.querySelector(s);
+
+const $$=s=>Array.from(
+  document.querySelectorAll(s)
+);
+
+
+/************************************************************
+ * 2. DISCIPLINES PAR DEFAUT
+ ************************************************************/
+
+const disciplines=[
+
+  {
+
+    id:'olympique',
+
+    name:'Plongeon olympique',
+
+    image:'disciplines.webp',
+
+    short:'Tremplin et plateforme',
+
+    description:
+      'Le plongeon olympique associe précision, maîtrise corporelle et qualité d’entrée à l’eau. Découvrez les figures au tremplin et à la plateforme.'
+
+  },
+
+  {
+
+    id:'high-diving',
+
+    name:'High Diving',
+
+    image:'grading.webp',
+
+    short:'Grande hauteur',
+
+    description:
+      'Le High Diving est une discipline de grande hauteur réservée à des athlètes préparés et à des conditions d’encadrement adaptées.'
+
+  },
+
+  {
+
+    id:'freestyle',
+
+    name:'Freestyle / Døds',
+
+    image:'videos.webp',
+
+    short:'Créativité et expression',
+
+    description:
+      'Le freestyle et le Døds explorent des formes de plongeon distinctes qui valorisent la créativité et le contrôle. Chaque pratique possède ses propres spécificités.'
+
+  },
+
+  {
+
+    id:'saut-de-l-ange',
+
+    name:'Saut de l’ange',
+
+    image:'disciplines.webp',
+
+    short:'Amplitude et maîtrise',
+
+    description:
+      'Une figure emblématique qui met en valeur l’extension du corps et l’esthétique du mouvement. La pratique nécessite un environnement approprié et une progression encadrée.'
+
+  }
+
+];
+
+
+const names=[
+
+  'Blanc',
+  'Orange',
+  'Vert',
+  'Bleu',
+  'Rouge',
+  'Bronze',
+  'Silver',
+  'Or',
+  'Noir',
+  'Legend',
+  'Titan'
+
+];
+
+
+let data={
+
+  videos:[],
+
+  population:[],
+
+  spots:[],
+
+  blazons:[],
+
+  pages:[],
+
+  disciplines:[],
+
+  grading:[],
+
+  profiles:[],
+
+  blocks:[]
+
+};
+
+
+/************************************************************
+ * 3. OUTILS ET SECURITE
+ ************************************************************/
+
+const norm=v=>String(v??'')
+
+  .normalize('NFD')
+
+  .replace(/[\u0300-\u036f]/g,'')
+
+  .toLowerCase()
+
+  .replace(/ø/g,'o')
+
+  .replace(/[’']/g,' ')
+
+  .replace(/[^a-z0-9]+/g,' ')
+
+  .trim();
+
+
+const match=(q,...values)=>
+
+  norm(q)
+    .split(' ')
+    .every(t=>
+      norm(values.join(' ')).includes(t)
+    );
+
+
+const disc=v=>
+
+  disciplines.find(d=>
+
+    norm(d.id)===norm(v)||
+
+    norm(d.name)===norm(v)
+
+  )||null;
+
+
+const h=(tag,cls,txt)=>{
+
+  const e=document.createElement(tag);
+
+  if(cls)e.className=cls;
+
+  if(txt!==undefined){
+
+    e.textContent=String(txt);
+
+  }
+
+  return e;
+
+};
+
+
+function url(v,local=false){
+
+  try{
+
+    if(!v)return '';
+
+    if(
+      !local&&
+      !/^https:\/\//i.test(String(v))
+    ){
+
+      return '';
+
+    }
+
+    let u=new URL(String(v),location.href);
+
+    if(u.username||u.password)return '';
+
+    if(
+      u.protocol==='https:'||
+
+      (
+        local&&
+        u.origin===location.origin&&
+        u.protocol==='http:'
+      )
+    ){
+
+      return u.href;
+
+    }
+
+    return '';
+
+  }catch{
+
+    return '';
+
+  }
+
+}
+
+
+/************************************************************
+ * 4. GESTION DES IMAGES
+ ************************************************************/
+
+function imageURL(src){
+
+  if(
+
+    /^([a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(webp|png|jpe?g|gif)$/i
+      .test(String(src||''))
+
+    &&!String(src).includes('..')
+
+  ){
+
+    return String(src);
+
+  }
+
+  let x=url(src,true);
+
+  if(!x)return '';
+
+  let u=new URL(x);
+
+  if(u.hostname==='drive.google.com'){
+
+    let id=
+
+      u.pathname.match(
+        /\/file\/d\/([\w-]+)/
+      )?.[1]
+
+      ||u.searchParams.get('id');
+
+    if(id&&/^[\w-]+$/.test(id)){
+
+      return 'https://drive.google.com/thumbnail?id='+
+
+        encodeURIComponent(id)+
+
+        '&sz=w1200';
+
+    }
+
+  }
+
+  return x;
+
+}
+
+
+function img(src,alt='',fallback='accueil.webp'){
+
+  if(/^blazon:(?:[1-9]|10|11)$/.test(src||'')){
+
+    return blazonCrop(
+
+      Number(src.split(':')[1]),
+
+      alt
+
+    );
+
+  }
+
+  let e=h('img');
+
+  e.alt=alt;
+
+  e.loading='lazy';
+
+  e.referrerPolicy='no-referrer';
+
+  e.src=imageURL(src)||fallback;
+
+  e.onerror=()=>{
+
+    e.onerror=null;
+
+    e.src=fallback;
+
+  };
+
+  return e;
+
+}
+
+
+/************************************************************
+ * DECOUPAGE DES 11 BLAZONS
+ *
+ * Utilise directement l'image blazons.webp.
+ ************************************************************/
+
+function blazonCrop(n,alt){
+
+  const centers=[
+
+    [228,225],
+    [439,225],
+    [646,225],
+    [859,225],
+    [1074,225],
+    [1294,225],
+
+    [289,450],
+    [523,450],
+    [756,450],
+    [986,450],
+    [1215,450]
+
+  ];
+
+  const [cx,cy]=centers[n-1];
+
+  const size=205;
+
+  const box=h('div','blazon-crop');
+
+  box.setAttribute('role','img');
+
+  box.setAttribute(
+    'aria-label',
+    alt||'Blazon EAH'
+  );
+
+  const picture=h('img');
+
+  picture.alt='';
+
+  picture.src='blazons.webp';
+
+  picture.loading='lazy';
+
+  picture.style.width=
+
+    (1536/size*100)+'%';
+
+  picture.style.height=
+
+    (658/size*100)+'%';
+
+  picture.style.left=
+
+    (-(cx-size/2)/size*100)+'%';
+
+  picture.style.top=
+
+    (-(cy-size/2)/size*100)+'%';
+
+  box.append(picture);
+
+  return box;
+
+}
+
+
+/************************************************************
+ * 5. LECTEUR VIDEO MULTIPLATEFORME
+ ************************************************************/
+
+function mediaInfo(v){
+
+  let raw=url(v);
+
+  if(!raw)return null;
+
+  let u=new URL(raw);
+
+  let host=u.hostname.toLowerCase();
+
+  let id='';
+
+
+  /********************************************************
+   * YOUTUBE
+   ********************************************************/
+
+  if([
+
+    'youtube.com',
+    'www.youtube.com',
+    'm.youtube.com',
+    'youtube-nocookie.com',
+    'www.youtube-nocookie.com',
+    'youtu.be'
+
+  ].includes(host)){
+
+    id=
+
+      host==='youtu.be'
+
+      ?u.pathname.split('/')[1]
+
+      :u.searchParams.get('v')
+
+        ||u.pathname.match(
+          /^\/(?:embed|shorts|live)\/([^/]+)/
+        )?.[1];
+
+    if(/^[\w-]{11}$/.test(id||'')){
+
+      return {
+
+        type:'iframe',
+
+        src:
+          'https://www.youtube-nocookie.com/embed/'+id,
+
+        thumb:
+          'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg',
+
+        raw
+
+      };
+
+    }
+
+  }
+
+
+  /********************************************************
+   * VIMEO
+   ********************************************************/
+
+  if([
+
+    'vimeo.com',
+    'www.vimeo.com',
+    'player.vimeo.com'
+
+  ].includes(host)){
+
+    id=u.pathname.match(
+      /(?:\/video)?\/(\d+)\/?$/
+    )?.[1];
+
+    if(id){
+
+      return {
+
+        type:'iframe',
+
+        src:'https://player.vimeo.com/video/'+id,
+
+        raw
+
+      };
+
+    }
+
+  }
+
+
+  /********************************************************
+   * GOOGLE DRIVE
+   ********************************************************/
+
+  if(host==='drive.google.com'){
+
+    id=
+
+      u.pathname.match(
+        /\/file\/d\/([\w-]+)/
+      )?.[1]
+
+      ||u.searchParams.get('id');
+
+    if(/^[\w-]+$/.test(id||'')){
+
+      return {
+
+        type:'iframe',
+
+        src:
+          'https://drive.google.com/file/d/'+id+'/preview',
+
+        raw
+
+      };
+
+    }
+
+  }
+
+
+  /********************************************************
+   * MP4 / WEBM / OGG
+   ********************************************************/
+
+  if(/\.(mp4|webm|ogg)$/i.test(u.pathname)){
+
+    return {
+
+      type:'video',
+
+      src:raw,
+
+      raw
+
+    };
+
+  }
+
+
+  /********************************************************
+   * AUTRES PLATEFORMES
+   ********************************************************/
+
+  return {
+
+    type:'link',
+
+    raw
+
+  };
+
+}
+
+
+function link(txt,href,cls='btn ghost'){
+
+  let a=h('a',cls,txt);
+
+  a.href=href;
+
+  a.target='_blank';
+
+  a.rel='noopener noreferrer';
+
+  return a;
+
+}
+
+
+function empty(el,title,detail){
+
+  let b=h('div','empty');
+
+  b.append(
+
+    h('strong','',title),
+
+    h('span','',detail)
+
+  );
+
+  el.replaceChildren(b);
+
+}
+
+
+/************************************************************
+ * 6. FENETRES INTERACTIVES
+ ************************************************************/
+
+function modal(
+
+  title,
+
+  tag,
+
+  description,
+
+  picture,
+
+  meta=[],
+
+  video=''
+
+){
+
+  let c=$('#dialog-content');
+
+  c.replaceChildren();
+
+  let m=mediaInfo(video);
+
+
+  if(m?.type==='iframe'){
+
+    let f=h('iframe','video-frame');
+
+    f.src=m.src;
+
+    f.title=title;
+
+    f.allow=
+      'encrypted-media; picture-in-picture; fullscreen';
+
+    f.allowFullscreen=true;
+
+    f.referrerPolicy='strict-origin-when-cross-origin';
+
+    c.append(f);
+
+  }else if(m?.type==='video'){
+
+    let v=h('video','video-frame');
+
+    v.src=m.src;
+
+    v.controls=true;
+
+    v.playsInline=true;
+
+    c.append(v);
+
+  }else if(picture){
+
+    let i=img(picture,title);
+
+    i.classList.add('dialog-image');
+
+    c.append(i);
+
+  }
+
+
+  let b=h('div','dialog-body');
+
+  b.append(
+
+    h('div','eyebrow',tag),
+
+    h('h2','',title)
+
+  );
+
+
+  if(meta.filter(Boolean).length){
+
+    let d=h('div','metadata');
+
+    meta.filter(Boolean).forEach(x=>{
+
+      d.append(h('span','',x));
+
+    });
+
+    b.append(d);
+
+  }
+
+
+  if(description){
+
+    b.append(h('p','',description));
+
+  }
+
+
+  if(m){
+
+    b.append(
+
+      link(
+        'Ouvrir la vidéo sur sa plateforme ↗',
+        m.raw
+      )
+
+    );
+
+  }
+
+  c.append(b);
+
+  $('#detail-dialog').showModal();
+
+}
+
+
+$('#detail-dialog .close').onclick=()=>{
+
+  $('#detail-dialog').close();
+
+};
+
+
+$('#detail-dialog').addEventListener('close',()=>{
+
+  $('#dialog-content').replaceChildren();
+
+});
+
+
+$('#detail-dialog').addEventListener('click',e=>{
+
+  if(e.target===$('#detail-dialog')){
+
+    $('#detail-dialog').close();
+
+  }
+
+});
+
+
+/************************************************************
+ * 7. DISCIPLINES CLIQUABLES
+ ************************************************************/
+
+function tile(d,i){
+
+  let a=h('a','tile');
+
+  a.href='#disciplines/'+d.id;
+
+  a.append(
+
+    img(d.image,''),
+
+    h(
+      'span',
+      'num',
+      '0'+(i+1)+' / DISCIPLINE'
+    ),
+
+    h('strong','',d.name),
+
+    h('span','',d.short),
+
+    h('span','arrow','↗')
+
+  );
+
+  return a;
+
+}
+
+
+function renderDisciplineTiles(){
+
+  [
+
+    '#home-disciplines',
+
+    '#discipline-grid'
+
+  ].forEach(s=>{
+
+    $(s).replaceChildren(
+
+      ...disciplines.map(tile)
+
+    );
+
+  });
+
+}
+
+
+function renderDiscipline(id){
+
+  let d=disciplines.find(x=>x.id===id);
+
+  let el=$('#discipline-detail');
+
+  el.hidden=!d;
+
+  el.replaceChildren();
+
+  if(!d)return;
+
+  el.append(
+
+    h('div','eyebrow','DISCIPLINE EAH'),
+
+    h('h2','',d.name),
+
+    h('p','',d.description)
+
+  );
+
+  let a=h(
+
+    'a',
+
+    'btn primary',
+
+    'Voir les vidéos de cette discipline ↗'
+
+  );
+
+  a.href='#videos/'+d.id;
+
+  el.append(a);
+
+}
+
+
+function populateSelect(sel){
+
+  let el=$(sel);
+
+  el.append(
+
+    new Option('Toutes les disciplines','')
+
+  );
+
+  disciplines.forEach(d=>{
+
+    el.append(
+
+      new Option(d.name,d.id)
+
+    );
+
+  });
+
+}
+
+
+/************************************************************
+ * 8. CREATION DES FICHES
+ ************************************************************/
+
+function card({
+
+  title,
+
+  tag,
+
+  sub,
+
+  image,
+
+  video,
+
+  open
+
+}){
+
+  let b=h('button','media-card');
+
+  b.type='button';
+
+  let top=h('div','media-image');
+
+  top.append(img(image,title));
+
+  if(video){
+
+    top.append(h('span','play','▷'));
+
+  }
+
+  let body=h('div','media-body');
+
+  body.append(
+
+    h('span','tag',tag),
+
+    h('strong','',title)
+
+  );
+
+  if(sub){
+
+    body.append(h('p','',sub));
+
+  }
+
+  b.append(top,body);
+
+  b.onclick=open;
+
+  return b;
+
+}
+
+
+/************************************************************
+ * 9. BIBLIOTHEQUE VIDEO
+ ************************************************************/
+
+function videoCard(v){
+
+  let d=disc(v.discipline);
+
+  let m=mediaInfo(v.url);
+
+  let title=v.title||'Vidéo EAH';
+
+  return card({
+
+    title,
+
+    tag:d?.name||v.discipline||'Vidéo',
+
+    sub:[
+
+      v.person,
+
+      v.code,
+
+      v.height
+
+    ].filter(Boolean).join(' · '),
+
+    image:
+
+      v.image||
+
+      m?.thumb||
+
+      d?.image||
+
+      'accueil.webp',
+
+    video:true,
+
+    open:()=>modal(
+
+      title,
+
+      d?.name||'VIDÉO',
+
+      v.description,
+
+      v.image,
+
+      [
+
+        v.person,
+
+        v.code,
+
+        v.height
+
+      ],
+
+      v.url
+
+    )
+
+  });
+
+}
+
+
+function videoList(el,items){
+
+  if(!items.length){
+
+    empty(
+
+      el,
+
+      'Aucune vidéo disponible',
+
+      'Les vidéos publiées apparaîtront ici.'
+
+    );
+
+    return;
+
+  }
+
+  el.replaceChildren(
+
+    ...items.map(videoCard)
+
+  );
+
+}
+
+
+function renderVideos(){
+
+  let q=$('#video-search').value;
+
+  let d=$('#video-discipline').value;
+
+  let items=data.videos.filter(v=>
+
+    match(
+
+      q,
+
+      v.title,
+
+      v.person,
+
+      v.code,
+
+      v.description
+
+    )
+
+    &&
+
+    (
+
+      !d||
+
+      disc(v.discipline)?.id===d
+
+    )
+
+  );
+
+  $('#video-count').textContent=
+
+    items.length+' vidéo(s)';
+
+  videoList(
+
+    $('#video-grid'),
+
+    items
+
+  );
+
+}
+
+
+/************************************************************
+ * 10. RECHERCHE POPULATION
+ ************************************************************/
+
+function renderPopulation(){
+
+  let q=$('#person-search').value;
+
+  let p=$('#dive-search').value;
+
+  let d=$('#population-discipline').value;
+
+
+  let items=data.population.filter(v=>
+
+    match(
+
+      q,
+
+      v.firstName,
+
+      v.lastName
+
+    )
+
+    &&
+
+    match(
+
+      p,
+
+      v.diveName,
+
+      v.code
+
+    )
+
+    &&
+
+    (
+
+      !d||
+
+      disc(v.discipline)?.id===d
+
+    )
+
+  );
+
+
+  let profiles=p
+
+    ?[]
+
+    :data.profiles.filter(v=>
+
+      match(
+
+        q,
+
+        v.firstName,
+
+        v.lastName
+
+      )
+
+      &&
+
+      (
+
+        !d||
+
+        disc(v.discipline)?.id===d
+
+      )
+
+    );
+
+
+  $('#population-count').textContent=
+
+    profiles.length+' profil(s) · '+
+
+    items.length+' performance(s)';
+
+
+  let el=$('#population-grid');
+
+
+  if(!items.length&&!profiles.length){
+
+    empty(
+
+      el,
+
+      'Aucun résultat trouvé',
+
+      'Les profils et performances publiés apparaîtront ici.'
+
+    );
+
+    return;
+
+  }
+
+
+  const profileCards=profiles.map(v=>card({
+
+    title:[
+
+      v.firstName,
+
+      v.lastName
+
+    ].join(' '),
+
+    tag:'PROFIL EAH · '+v.id,
+
+    sub:[
+
+      disc(v.discipline)?.name,
+
+      v.blazon
+
+    ].filter(Boolean).join(' · '),
+
+    image:
+
+      v.image||
+
+      disc(v.discipline)?.image,
+
+    open:()=>modal(
+
+      [v.firstName,v.lastName].join(' '),
+
+      'PROFIL EAH',
+
+      v.description,
+
+      v.image,
+
+      [
+
+        v.id,
+
+        disc(v.discipline)?.name,
+
+        v.blazon
+
+      ]
+
+    )
+
+  }));
+
+
+  const performanceCards=items.map(v=>{
+
+    let name=[
+
+      v.firstName,
+
+      v.lastName
+
+    ].filter(Boolean).join(' ')
+
+      ||'Plongeur EAH';
+
+    let title=
+
+      v.diveName||
+
+      v.code||
+
+      'Performance';
+
+    let d=disc(v.discipline);
+
+    return card({
+
+      title:name,
+
+      tag:d?.name||'Performance',
+
+      sub:[
+
+        title,
+
+        v.code,
+
+        v.height,
+
+        v.score!==''&&v.score!=null
+
+          ?'Note EAH : '+v.score
+
+          :''
+
+      ].filter(Boolean).join(' · '),
+
+      image:
+
+        v.image||
+
+        d?.image||
+
+        'accueil.webp',
+
+      video:!!v.video,
+
+      open:()=>modal(
+
+        name,
+
+        'PERFORMANCE / '+title,
+
+        v.description,
+
+        v.image,
+
+        [
+
+          v.code,
+
+          v.height,
+
+          v.score!==''&&v.score!=null
+
+            ?'Note EAH : '+v.score
+
+            :'',
+
+          v.blazon
+
+        ],
+
+        v.video
+
+      )
+
+    });
+
+  });
+
+
+  el.replaceChildren(
+
+    ...profileCards,
+
+    ...performanceCards
+
+  );
+
+}
+
+
+/************************************************************
+ * 11. PAGE SPOTS
+ ************************************************************/
+
+function renderSpots(){
+
+  let q=$('#spot-search').value;
+
+  let items=data.spots.filter(v=>
+
+    match(
+
+      q,
+
+      v.name,
+
+      v.city,
+
+      v.region,
+
+      v.description
+
+    )
+
+  );
+
+  $('#spot-count').textContent=
+
+    items.length+' spot(s)';
+
+  let el=$('#spot-grid');
+
+
+  if(!items.length){
+
+    empty(
+
+      el,
+
+      'Aucun spot publié',
+
+      'Les fiches avec photos et descriptions apparaîtront ici.'
+
+    );
+
+    return;
+
+  }
+
+
+  el.replaceChildren(
+
+    ...items.map(v=>card({
+
+      title:v.name||'Spot EAH',
+
+      tag:[
+
+        v.city,
+
+        v.region
+
+      ].filter(Boolean).join(' / ')||'SPOT',
+
+      sub:v.description
+
+        ?String(v.description).slice(0,120)
+
+        :'',
+
+      image:v.image||'accueil.webp',
+
+      open:()=>{
+
+        modal(
+
+          v.name||'Spot',
+
+          'SPOT EAH',
+
+          v.description,
+
+          v.image||'accueil.webp',
+
+          [
+
+            v.city,
+
+            v.region,
+
+            v.height&&
+
+              'Hauteur indiquée : '+v.height
+
+          ]
+
+        );
+
+        let l=url(v.map);
+
+        if(l){
+
+          $('#dialog-content .dialog-body').append(
+
+            link('Voir la localisation ↗',l)
+
+          );
+
+        }
+
+      }
+
+    }))
+
+  );
+
+}
+
+
+/************************************************************
+ * 12. PAGE BLAZONS
+ ************************************************************/
+
+function renderBlazons(){
+
+  let el=$('#blazon-grid');
+
+  el.replaceChildren(
+
+    ...names.map((name,i)=>{
+
+      let item=data.blazons.find(v=>
+
+        norm(v.name)===norm(name)||
+
+        (
+
+          name==='Silver'&&
+
+          norm(v.name)==='argent'
+
+        )
+
+      )||{};
+
+
+      let b=h('button','blazon-card');
+
+      b.type='button';
+
+      b.append(
+
+        img(
+
+          item.image||'blazon:'+(i+1),
+
+          'Blazon '+name
+
+        ),
+
+        h('strong','',name),
+
+        h('small','','Niveau '+(i+1))
+
+      );
+
+
+      b.onclick=()=>modal(
+
+        'Blazon '+name,
+
+        'NIVEAU '+(i+1)+' / 11',
+
+        item.description||
+
+          'Les critères de validation de ce niveau restent à renseigner par EAH Diving.',
+
+        item.image||'blazon:'+(i+1)
+
+      );
+
+      return b;
+
+    })
+
+  );
+
+}
+
+
+/************************************************************
+ * 13. PAGE GRADING
+ ************************************************************/
+
+const defaultGrading=[
+
+  {
+
+    id:'D',
+
+    title:'Takeoff — Départ',
+
+    text:
+      'Évaluation de la préparation et du départ.',
+
+    image:'grading.webp'
+
+  },
+
+  {
+
+    id:'T',
+
+    title:'Trick — Phase aérienne',
+
+    text:
+      'Évaluation de la maîtrise de la figure et du contrôle en vol.',
+
+    image:'videos.webp'
+
+  },
+
+  {
+
+    id:'E',
+
+    title:'Entry — Entrée à l’eau',
+
+    text:
+      'Évaluation de l’alignement et de la qualité de l’entrée à l’eau.',
+
+    image:'disciplines.webp'
+
+  }
+
+];
+
+
+function renderGrading(){
+
+  let items=defaultGrading.map(d=>({
+
+    ...d,
+
+    ...Object.fromEntries(
+
+      Object.entries(
+
+        data.grading.find(x=>x.id===d.id)||{}
+
+      ).filter(([k,v])=>v!=='')
+
+    )
+
+  }));
+
+
+  $('#grading-grid').replaceChildren(
+
+    ...items.map(x=>card({
+
+      title:x.title,
+
+      tag:'CRITÈRE '+x.id,
+
+      sub:x.text,
+
+      image:x.image,
+
+      open:()=>modal(
+
+        x.title,
+
+        'CRITÈRE '+x.id,
+
+        x.text,
+
+        x.image
+
+      )
+
+    }))
+
+  );
+
+
+  let rule=data.grading.find(
+
+    x=>x.id==='REGLE'
+
+  );
+
+
+  if(rule){
+
+    if(rule.title){
+
+      $('#grading-rule h2').textContent=
+
+        rule.title;
+
+    }
+
+    if(rule.text){
+
+      $('#grading-rule p').textContent=
+
+        rule.text;
+
+    }
+
+  }
+
+}
+
+
+/************************************************************
+ * 14. CONTENUS MODIFIABLES DEPUIS GOOGLE SHEETS
+ ************************************************************/
+
+const baseDisciplines=disciplines.map(
+
+  x=>({...x})
+
+);
+
+
+function background(el,source){
+
+  let u=imageURL(source);
+
+  if(u){
+
+    el.style.backgroundImage=
+
+      'linear-gradient(90deg,rgba(3,11,22,.92),rgba(4,20,37,.35)),url('+
+
+      JSON.stringify(u)+
+
+      ')';
+
+    el.style.backgroundSize='cover';
+
+    el.style.backgroundPosition='center';
+
+  }
+
+}
+
+
+function applyContent(){
+
+
+  /********************************************************
+   * TITRES / TEXTES / PHOTOS DES PAGES
+   ********************************************************/
+
+  for(let x of data.pages){
+
+    let p=document.getElementById(x.id);
+
+    if(!p||!p.matches('[data-page]')){
+
+      continue;
+
+    }
+
+    let head=p.querySelector(
+
+      '.hero-inner,.page-head'
+
+    );
+
+    if(!head)continue;
+
+
+    for(let [k,sel] of [
+
+      ['title','h1'],
+
+      ['text','p'],
+
+      ['eyebrow','.eyebrow']
+
+    ]){
+
+      if(x[k]&&head.querySelector(sel)){
+
+        head.querySelector(sel).textContent=x[k];
+
+      }
+
+    }
+
+
+    if(x.image){
+
+      background(
+
+        p.querySelector('.hero')||head,
+
+        x.image
+
+      );
+
+    }
+
+  }
+
+
+  /********************************************************
+   * MODIFICATION DES DISCIPLINES
+   ********************************************************/
+
+  for(let [i,d] of baseDisciplines.entries()){
+
+    Object.assign(disciplines[i],d);
+
+    let x=data.disciplines.find(
+
+      v=>v.id===d.id
+
+    );
+
+    if(x){
+
+      for(let k of [
+
+        'name',
+
+        'image',
+
+        'short',
+
+        'description'
+
+      ]){
+
+        if(x[k]){
+
+          disciplines[i][k]=x[k];
+
+        }
+
+      }
+
+    }
+
+  }
+
+
+  renderDisciplineTiles();
+
+  let sub=location.hash.split('/')[1];
+
+  if(location.hash.startsWith('#disciplines')){
+
+    renderDiscipline(sub);
+
+  }
+
+
+  /********************************************************
+   * ACTUALISATION DES FILTRES
+   ********************************************************/
+
+  for(let s of [
+
+    '#video-discipline',
+
+    '#population-discipline'
+
+  ]){
+
+    let el=$(s);
+
+    let v=el.value;
+
+    el.replaceChildren();
+
+    populateSelect(s);
+
+    el.value=v;
+
+  }
+
+
+  /********************************************************
+   * AJOUT DE BLOCS PERSONNALISES
+   ********************************************************/
+
+  $$('[data-extra]').forEach(x=>x.remove());
+
+
+  for(let x of data.blocks){
+
+    let p=document.getElementById(x.page);
+
+    if(!p||!p.matches('[data-page]')){
+
+      continue;
+
+    }
+
+    let b=h('article','wrap extra-block');
+
+    b.dataset.extra='1';
+
+
+    if(x.image){
+
+      b.append(
+
+        img(x.image,x.title)
+
+      );
+
+    }
+
+
+    let body=h('div');
+
+
+    if(x.title){
+
+      body.append(
+
+        h('h2','',x.title)
+
+      );
+
+    }
+
+
+    if(x.text){
+
+      body.append(
+
+        h('p','',x.text)
+
+      );
+
+    }
+
+
+    if(x.video){
+
+      let btn=h(
+
+        'button',
+
+        'btn ghost',
+
+        'Voir la vidéo'
+
+      );
+
+      btn.onclick=()=>modal(
+
+        x.title||'Vidéo',
+
+        'EAH DIVING',
+
+        x.text,
+
+        x.image,
+
+        [],
+
+        x.video
+
+      );
+
+      body.append(btn);
+
+    }
+
+    b.append(body);
+
+    p.append(b);
+
+  }
+
+}
+
+
+/************************************************************
+ * 15. CONNEXION A APPS SCRIPT
+ ************************************************************/
+
+async function load(){
+
+  let api=window.EAH_CONFIG?.apiUrl;
+
+  let source=api
+
+    ?api+'?action=public'
+
+    :'';
+
+
+  if(!source){
+
+    render();
+
+    return;
+
+  }
+
+
+  const controller=new AbortController();
+
+  const timer=setTimeout(
+
+    ()=>controller.abort(),
+
+    20000
+
+  );
+
+
+  try{
+
+    let r=await fetch(source,{
+
+      cache:'no-store',
+
+      credentials:'omit',
+
+      signal:controller.signal
+
+    });
+
+
+    if(!r.ok){
+
+      throw Error('HTTP '+r.status);
+
+    }
+
+
+    let a=await r.json();
+
+
+    if(
+
+      !a||
+
+      a.ok===false||
+
+      ![
+
+        'videos',
+
+        'population',
+
+        'spots',
+
+        'blazons'
+
+      ].every(k=>Array.isArray(a[k]))
+
+    ){
+
+      throw Error('Format invalide');
+
+    }
+
+
+    for(let k of Object.keys(data)){
+
+      data[k]=Array.isArray(a[k])
+
+        ?a[k].filter(
+
+          x=>x&&typeof x==='object'
+
+        )
+
+        :[];
+
+    }
+
+
+    $('#data-status').hidden=true;
+
+
+  }catch(e){
+
+    let s=$('#data-status');
+
+    s.textContent=
+
+      'Catalogue indisponible : vérifiez la connexion Apps Script.';
+
+    s.hidden=false;
+
+    console.warn(e);
+
+  }finally{
+
+    clearTimeout(timer);
+
+  }
+
+
+  render();
+
+}
+
+
+/************************************************************
+ * 16. ACTUALISATION DU SITE
+ ************************************************************/
+
+function render(){
+
+  applyContent();
+
+  renderGrading();
+
+  $('#stat-videos').textContent=
+
+    String(data.videos.length).padStart(2,'0');
+
+  $('#stat-spots').textContent=
+
+    String(data.spots.length).padStart(2,'0');
+
+  videoList(
+
+    $('#home-videos'),
+
+    data.videos.slice(0,3)
+
+  );
+
+  renderVideos();
+
+  renderPopulation();
+
+  renderSpots();
+
+  renderBlazons();
+
+}
+
+
+/************************************************************
+ * 17. SYSTEME NFC
+ ************************************************************/
+
+const validToken=t=>
+
+  /^[a-f0-9]{64}$/i.test(t||'');
+
+
+let profileRequest=0;
+
+
+async function api(action,token,values={}){
+
+  let endpoint=window.EAH_CONFIG?.apiUrl;
+
+
+  if(!endpoint){
+
+    throw Error(
+
+      'La connexion à Apps Script doit être configurée.'
+
+    );
+
+  }
+
+
+  let controller=new AbortController();
+
+  let timer=setTimeout(
+
+    ()=>controller.abort(),
+
+    30000
+
+  );
+
+
+  try{
+
+    let r=await fetch(endpoint,{
+
+      method:'POST',
+
+      headers:{
+
+        'Content-Type':'text/plain;charset=UTF-8'
+
+      },
+
+      body:JSON.stringify({
+
+        action,
+
+        token,
+
+        data:values
+
+      }),
+
+      credentials:'omit',
+
+      cache:'no-store',
+
+      signal:controller.signal
+
+    });
+
+
+    if(!r.ok){
+
+      throw Error(
+
+        'Serveur indisponible ('+r.status+').'
+
+      );
+
+    }
+
+
+    let j=await r.json();
+
+
+    if(!j.ok){
+
+      throw Error(
+
+        j.error||'Requête refusée.'
+
+      );
+
+    }
+
+    return j;
+
+
+  }finally{
+
+    clearTimeout(timer);
+
+  }
+
+}
+
+
+/************************************************************
+ * 18. PROFIL DU PLONGEUR
+ ************************************************************/
+
+function profilePanel(title,text){
+
+  let p=h('div','profile-panel');
+
+  p.append(
+
+    h('h2','',title),
+
+    h('p','',text)
+
+  );
+
+  $('#profile-content').replaceChildren(p);
+
+  return p;
+
+}
+
+
+function showProfile(p){
+
+  let el=profilePanel(
+
+    [p.firstName,p.lastName].join(' '),
+
+    'Votre passeport numérique EAH Diving.'
+
+  );
+
+
+  if(p.image){
+
+    el.prepend(
+
+      img(p.image,'Photo de profil')
+
+    );
+
+  }
+
+
+  let meta=h('div','metadata');
+
+
+  for(let v of [
+
+    p.id,
+
+    disc(p.discipline)?.name,
+
+    p.blazon
+
+  ]){
+
+    if(v){
+
+      meta.append(
+
+        h('span','',v)
+
+      );
+
+    }
+
+  }
+
+
+  el.append(
+
+    meta,
+
+    h('p','',p.description||''),
+
+    h(
+
+      'p',
+
+      'small-note',
+
+      p.published
+
+        ?'Votre profil est publié dans la population.'
+
+        :p.publicConsent
+
+          ?'Publication en attente de validation EAH.'
+
+          :'Votre profil n’apparaît pas dans la population.'
+
+    )
+
+  );
+
+
+  let related=data.population.filter(
+
+    x=>x.profileId===p.id
+
+  );
+
+
+  if(related.length){
+
+    el.append(
+
+      h('h2','','Performances publiées')
+
+    );
+
+
+    for(let v of related){
+
+      let b=h(
+
+        'button',
+
+        'btn ghost',
+
+        v.diveName+' · '+v.code
+
+      );
+
+      b.onclick=()=>modal(
+
+        v.diveName||v.code,
+
+        'PERFORMANCE',
+
+        v.description,
+
+        v.image,
+
+        [
+
+          v.height,
+
+          v.score!==''
+
+            ?'Note EAH : '+v.score
+
+            :''
+
+        ],
+
+        v.video
+
+      );
+
+      el.append(b);
+
+    }
+
+  }
+
+
+  let a=h(
+
+    'a',
+
+    'btn ghost',
+
+    'Demander une modification / suppression'
+
+  );
+
+  a.href='mailto:goin.eah@gmail.com';
+
+  el.append(a);
+
+}
+
+
+/************************************************************
+ * 19. FORMULAIRE DE PREMIERE ACTIVATION NFC
+ ************************************************************/
+
+function activation(token,id){
+
+  let p=profilePanel(
+
+    'Activez votre carte',
+
+    'Carte '+id+
+
+    ' · Créez votre profil lors du premier scan.'
+
+  );
+
+
+  let form=h('form','activation');
+
+
+  form.innerHTML=`
+
+    <label>
+
+      Prénom
+
+      <input
+
+        name="firstName"
+
+        maxlength="80"
+
+        autocomplete="given-name"
+
+        required
+
+      >
+
+    </label>
+
+
+    <label>
+
+      Nom
+
+      <input
+
+        name="lastName"
+
+        maxlength="80"
+
+        autocomplete="family-name"
+
+        required
+
+      >
+
+    </label>
+
+
+    <label>
+
+      Discipline
+
+      <select
+
+        name="discipline"
+
+        required
+
+      ></select>
+
+    </label>
+
+
+    <label>
+
+      URL de votre photo (facultative)
+
+      <input
+
+        name="image"
+
+        type="url"
+
+        maxlength="1000"
+
+        placeholder="https://…"
+
+      >
+
+    </label>
+
+
+    <label>
+
+      Présentation (facultative)
+
+      <textarea
+
+        name="description"
+
+        maxlength="600"
+
+        rows="3"
+
+      ></textarea>
+
+    </label>
+
+
+    <label class="check">
+
+      <input
+
+        type="checkbox"
+
+        name="adult"
+
+        required
+
+      >
+
+      Je confirme avoir 18 ans ou plus.
+
+    </label>
+
+
+    <label class="check">
+
+      <input
+
+        type="checkbox"
+
+        name="consent"
+
+        required
+
+      >
+
+      J’accepte la création de mon profil
+      et je comprends que le lien NFC permet
+      à son détenteur de le consulter.
+
+    </label>
+
+
+    <label class="check">
+
+      <input
+
+        type="checkbox"
+
+        name="publicConsent"
+
+      >
+
+      J’accepte que mon nom, prénom,
+      photo, présentation et performances autorisées
+      soient publiés dans la population
+      après validation EAH (facultatif).
+
+    </label>
+
+
+    <a
+
+      href="#confidentialite"
+
+      target="_blank"
+
+      rel="noopener noreferrer"
+
+    >
+
+      Informations de confidentialité
+
+    </a>
+
+
+    <button
+
+      type="submit"
+
+      class="btn primary"
+
+    >
+
+      Activer ma carte
+
+    </button>
+
+
+    <p
+
+      class="form-message"
+
+      role="status"
+
+    ></p>
+
+  `;
+
+
+  let select=form.elements.discipline;
+
+  select.append(
+
+    new Option(
+
+      'Choisir une discipline',
+
+      ''
+
+    )
+
+  );
+
+
+  disciplines.forEach(d=>{
+
+    select.append(
+
+      new Option(d.name,d.id)
+
+    );
+
+  });
+
+
+  p.append(form);
+
+
+  form.onsubmit=async e=>{
+
+    e.preventDefault();
+
+
+    let button=form.querySelector('button');
+
+    let msg=form.querySelector('.form-message');
+
+
+    button.disabled=true;
+
+    msg.textContent='Activation en cours…';
+
+
+    try{
+
+      let v=Object.fromEntries(
+
+        new FormData(form)
+
+      );
+
+
+      for(let k of [
+
+        'adult',
+
+        'consent',
+
+        'publicConsent'
+
+      ]){
+
+        v[k]=form.elements[k].checked;
+
+      }
+
+
+      let r=await api(
+
+        'activate',
+
+        token,
+
+        v
+
+      );
+
+
+      if(location.hash==='#profil/'+token){
+
+        showProfile(r.profile);
+
+      }
+
+
+    }catch(e){
+
+      msg.textContent=e.message;
+
+      button.disabled=false;
+
+    }
+
+  };
+
+}
+
+
+/************************************************************
+ * 20. VERIFICATION DE LA CARTE NFC
+ ************************************************************/
+
+async function loadProfile(token){
+
+  let request=++profileRequest;
+
+
+  if(!validToken(token)){
+
+    profilePanel(
+
+      'Carte NFC',
+
+      'Scannez votre carte EAH Diving pour accéder à votre profil.'
+
+    );
+
+    return;
+
+  }
+
+
+  profilePanel(
+
+    'Connexion…',
+
+    'Vérification de la carte.'
+
+  );
+
+
+  try{
+
+    let r=await api(
+
+      'read',
+
+      token
+
+    );
+
+
+    if(
+
+      request!==profileRequest||
+
+      location.hash!=='#profil/'+token
+
+    ){
+
+      return;
+
+    }
+
+
+    if(r.status==='DISPONIBLE'){
+
+      activation(token,r.id);
+
+    }else if(r.status==='ACTIF'){
+
+      showProfile(r.profile);
+
+    }else{
+
+      throw Error('Carte indisponible.');
+
+    }
+
+
+  }catch(e){
+
+
+    if(
+
+      request===profileRequest&&
+
+      location.hash==='#profil/'+token
+
+    ){
+
+      let p=profilePanel(
+
+        'Accès indisponible',
+
+        e.message
+
+      );
+
+
+      let b=h(
+
+        'button',
+
+        'btn ghost',
+
+        'Réessayer'
+
+      );
+
+
+      b.onclick=()=>loadProfile(token);
+
+      p.append(b);
+
+    }
+
+  }
+
+}
+
+
+/************************************************************
+ * 21. NAVIGATION ENTRE LES PAGES
+ ************************************************************/
+
+const menu=$('.menu-toggle');
+
+
+menu.onclick=()=>{
+
+  let open=$('#nav').classList.toggle('open');
+
+  menu.setAttribute(
+
+    'aria-expanded',
+
+    String(open)
+
+  );
+
+};
+
+
+function route(){
+
+  let [page,sub]=location.hash
+
+    .slice(1)
+
+    .split('/');
+
+
+  if(![
+
+    'accueil',
+
+    'videos',
+
+    'blazons',
+
+    'population',
+
+    'disciplines',
+
+    'spots',
+
+    'grading',
+
+    'profil',
+
+    'confidentialite'
+
+  ].includes(page)){
+
+    page='accueil';
+
+  }
+
+
+  $$('[data-page]').forEach(x=>{
+
+    x.hidden=x.id!==page;
+
+  });
+
+
+  $$('#nav a').forEach(x=>{
+
+    if(x.getAttribute('href')==='#'+page){
+
+      x.setAttribute(
+
+        'aria-current',
+
+        'page'
+
+      );
+
+    }else{
+
+      x.removeAttribute('aria-current');
+
+    }
+
+  });
+
+
+  $('#nav').classList.remove('open');
+
+  menu.setAttribute(
+
+    'aria-expanded',
+
+    'false'
+
+  );
+
+
+  if(page==='disciplines'){
+
+    renderDiscipline(sub);
+
+  }
+
+
+  if(page==='profil'){
+
+    loadProfile(sub);
+
+  }
+
+
+  if(page==='videos'){
+
+    if(sub&&disc(sub)){
+
+      $('#video-discipline').value=sub;
+
+    }
+
+    renderVideos();
+
+  }
+
+
+  document.title=
+
+    page==='accueil'
+
+      ?'EAH DIVING — L’univers du plongeon'
+
+      :page.charAt(0).toUpperCase()+
+
+        page.slice(1)+
+
+        ' — EAH DIVING';
+
+
+  window.scrollTo(0,0);
+
+
+  if(page==='disciplines'&&sub){
+
+    requestAnimationFrame(()=>{
+
+      $('#discipline-detail').scrollIntoView({
+
+        block:'nearest'
+
+      });
+
+    });
+
+  }
+
+}
+
+
+/************************************************************
+ * 22. RECHERCHE ET FILTRES
+ ************************************************************/
+
+$('#video-search').addEventListener(
+
+  'input',
+
+  renderVideos
+
+);
+
+
+$('#video-discipline').addEventListener(
+
+  'change',
+
+  renderVideos
+
+);
+
+
+$('#population-form').addEventListener(
+
+  'submit',
+
+  e=>{
+
+    e.preventDefault();
+
+    renderPopulation();
+
+  }
+
+);
+
+
+$('#population-form').addEventListener(
+
+  'input',
+
+  renderPopulation
+
+);
+
+
+$('#population-form').addEventListener(
+
+  'reset',
+
+  ()=>setTimeout(renderPopulation,0)
+
+);
+
+
+$('#spot-search').addEventListener(
+
+  'input',
+
+  renderSpots
+
+);
+
+
+window.addEventListener(
+
+  'hashchange',
+
+  route
+
+);
+
+
+/************************************************************
+ * 23. COMPATIBILITE DES ANCIENS LIENS NFC
+ ************************************************************/
+
+let oldToken=
+
+  new URLSearchParams(location.search).get('token')
+
+  ||
+
+  new URLSearchParams(location.search).get('t');
+
+
+if(validToken(oldToken)){
+
+  history.replaceState(
+
+    null,
+
+    '',
+
+    location.pathname+'#profil/'+oldToken
+
+  );
+
+}
+
+
+/************************************************************
+ * LIMITER L'INDEXATION DES PROFILS NFC
+ ************************************************************/
+
+if(location.hash.startsWith('#profil/')){
+
+  let m=h('meta');
+
+  m.name='robots';
+
+  m.content='noindex,nofollow';
+
+  document.head.append(m);
+
+}
+
+
+/************************************************************
+ * 24. LANCEMENT DU SITE
+ ************************************************************/
+
+$('#year').textContent=new Date().getFullYear();
+
+render();
+
+route();
+
+load();
+
+</script>
+
+</body>
+</html>
