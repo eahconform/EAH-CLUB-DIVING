@@ -3362,7 +3362,789 @@ if(validToken(oldToken)){
  * 29. DEMARRAGE
  ************************************************************/
 
+/************************************************************
+ * EAH DIVING — CORRECTIF PHOTOS ET SYNCHRONISATION
+ ************************************************************/
+
+const EAH_PHOTO_CACHE = new Map();
+
+const EAH_PHOTO_LANES = [
+  Promise.resolve(),
+  Promise.resolve(),
+  Promise.resolve()
+];
+
+let EAH_PHOTO_INDEX = 0;
+
+let EAH_PHOTO_ERROR = false;
+
+let EAH_LAST_CATALOGUE = '';
+
+
+/************************************************************
+ * 1. SUPPRESSION DES ANCIENS BLAZONS AUTOMATIQUES
+ ************************************************************/
+
+function isOldBlazon(source) {
+
+  return /^(blazon:\d+|(?:\.\/)?blazons\.webp)$/i
+    .test(String(source || '').trim());
+
+}
+
+
+/************************************************************
+ * 2. NOUVEAU CHARGEMENT DES PHOTOS
+ ************************************************************/
+
+resolveImage = function(source, privateProfile = false) {
+
+  const local = localImage(source);
+
+  if (local) return Promise.resolve(local);
+
+  const url = safeUrl(source);
+
+  if (!url) return Promise.resolve('');
+
+  const id = driveId(url);
+
+  if (!id) return Promise.resolve(url);
+
+
+  /*
+   * Les photos personnelles restent séparées
+   * du système de publication administrateur.
+   */
+
+  if (privateProfile) {
+
+    return Promise.resolve(
+
+      'https://drive.google.com/thumbnail?id=' +
+
+      encodeURIComponent(id) +
+
+      '&sz=w1200'
+
+    );
+
+  }
+
+
+  /*
+   * Chargement de trois images en parallèle.
+   * Une image lente ne bloque plus toute la galerie.
+   */
+
+  if (!EAH_PHOTO_CACHE.has(id)) {
+
+    const lane =
+      EAH_PHOTO_INDEX++ % EAH_PHOTO_LANES.length;
+
+    const task = EAH_PHOTO_LANES[lane].then(
+      async () => {
+
+        const result = await request(
+
+          API +
+
+          '?action=image&id=' +
+
+          encodeURIComponent(id) +
+
+          '&_=' + Date.now(),
+
+          {},
+
+          45000
+
+        );
+
+        if (
+
+          !/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/
+            .test(result.image || '')
+
+        ) {
+
+          throw Error('Format de photo invalide.');
+
+        }
+
+        return result.image;
+
+      }
+    );
+
+    EAH_PHOTO_LANES[lane] =
+      task.catch(() => {});
+
+    EAH_PHOTO_CACHE.set(id,task);
+
+    task.catch(() => {
+
+      if (EAH_PHOTO_CACHE.get(id) === task) {
+
+        EAH_PHOTO_CACHE.delete(id);
+
+        EAH_PHOTO_ERROR = true;
+
+      }
+
+    });
+
+  }
+
+  return EAH_PHOTO_CACHE.get(id);
+
+};
+
+
+/************************************************************
+ * 3. AFFICHAGE DES PHOTOS SANS RECADRAGE
+ ************************************************************/
+
+photo = function(
+
+  source,
+
+  alt = '',
+
+  cls = '',
+
+  fallback = 'accueil.webp',
+
+  privateProfile = false
+
+) {
+
+  const image = h('img',cls);
+
+  image.alt = alt;
+
+  image.loading = 'eager';
+
+  image.referrerPolicy = 'no-referrer';
+
+  image.style.objectFit = 'contain';
+
+  image.style.objectPosition = 'center';
+
+
+  /*
+   * Pas d'image de remplacement pour les blazons
+   * ni pour les photos Drive personnalisées.
+   */
+
+  const backup =
+
+    fallback === null || driveId(source)
+
+      ? ''
+
+      : localImage(fallback) || 'accueil.webp';
+
+
+  image.hidden = !backup;
+
+  image.onload = () => {
+
+    image.hidden = false;
+
+  };
+
+  image.onerror = () => {
+
+    if (
+
+      backup &&
+
+      image.getAttribute('src') !== backup
+
+    ) {
+
+      image.src = backup;
+
+    } else {
+
+      image.hidden = true;
+
+    }
+
+  };
+
+  if (backup) {
+
+    image.src = backup;
+
+  }
+
+  if (source) {
+
+    resolveImage(source,privateProfile)
+
+      .then(url => {
+
+        if (url) image.src = url;
+
+      })
+
+      .catch(error => {
+
+        image.title = error.message;
+
+        console.warn(
+          'Photo EAH indisponible :',
+          error.message
+        );
+
+        if (!privateProfile && image.isConnected) {
+
+          $('#syncStatus').textContent =
+            'Catalogue connecté — une photo est indisponible';
+
+        }
+
+      });
+
+  }
+
+  return image;
+
+};
+
+
+/************************************************************
+ * 4. NOUVELLE PAGE BLAZONS
+ ************************************************************/
+
+renderBlazons = function() {
+
+  app.append(pageHead('blazons'));
+
+  const grid = h('div','blazon-grid');
+
+  BLAZONS.forEach((nom,index) => {
+
+    const item = DATA.blazons.find(x =>
+
+      normalize(x.name) === normalize(nom)
+
+    ) || {};
+
+    const source =
+
+      item.image && !isOldBlazon(item.image)
+
+        ? item.image
+
+        : '';
+
+    const card = h('button','blazon-card');
+
+    card.type = 'button';
+
+    const picture = h('div','eah-blazon-picture');
+
+    if (source) {
+
+      picture.append(
+
+        photo(
+
+          source,
+
+          'Blazon ' + nom,
+
+          '',
+
+          null
+
+        )
+
+      );
+
+    }
+
+    picture.append(
+
+      h(
+
+        'span',
+
+        'eah-blazon-placeholder',
+
+        source
+
+          ? 'Photo indisponible / chargement'
+
+          : 'Photo à venir'
+
+      )
+
+    );
+
+    card.append(
+
+      picture,
+
+      h('strong','',nom),
+
+      h('small','','Niveau ' + (index + 1))
+
+    );
+
+    card.onclick = () => {
+
+      detail({
+
+        title: 'Blazon ' + nom,
+
+        tag: 'NIVEAU ' + (index + 1) + ' / 11',
+
+        description:
+
+          item.description ||
+
+          'Blazon EAH Diving.',
+
+        image: '',
+
+        criteria:
+
+          item.criteria ||
+
+          'Critères de réussite à venir.'
+
+      });
+
+      if (source) {
+
+        const body =
+          $('#dialogContent').firstElementChild;
+
+        if (body) {
+
+          body.insertBefore(
+
+            photo(
+              source,
+              nom,
+              'dialog-image',
+              null
+            ),
+
+            body.children[2] || null
+
+          );
+
+        }
+
+      }
+
+    };
+
+    grid.append(card);
+
+  });
+
+  app.append(grid);
+
+};
+
+
+/************************************************************
+ * 5. SUPPRESSION DE L'ANCIEN BANDEAU BLAZONS
+ ************************************************************/
+
+DEFAULT_PAGES.blazons.image = '';
+
+const EAH_ORIGINAL_PAGE_HEAD = pageHead;
+
+pageHead = function(id) {
+
+  const element = EAH_ORIGINAL_PAGE_HEAD(id);
+
+  if (id === 'blazons') {
+
+    const source = pageConfig(id).image;
+
+    if (!source || isOldBlazon(source)) {
+
+      element.querySelectorAll('img')
+        .forEach(img => img.remove());
+
+    }
+
+  }
+
+  return element;
+
+};
+
+
+/************************************************************
+ * 6. SUPPRESSION DE L'ANCIEN VISUEL SUR L'ACCUEIL
+ ************************************************************/
+
+const EAH_ORIGINAL_HOME = renderHome;
+
+renderHome = function() {
+
+  EAH_ORIGINAL_HOME();
+
+  const source = visual('ACCUEIL_BLAZONS');
+
+  const feature = app.querySelector('.feature');
+
+  if (
+
+    feature &&
+
+    (!source || isOldBlazon(source))
+
+  ) {
+
+    feature.querySelectorAll('img')
+      .forEach(img => img.remove());
+
+  }
+
+};
+
+
+/************************************************************
+ * 7. NOUVELLE SYNCHRONISATION AUTOMATIQUE
+ ************************************************************/
+
+loadPublic = async function(automatic = false) {
+
+  if (loadingPublic) return;
+
+  loadingPublic = true;
+
+  $('#refreshBtn').disabled = true;
+
+  if (!automatic) {
+
+    $('#syncStatus').textContent =
+      'Synchronisation EAH Diving…';
+
+  }
+
+  try {
+
+    const result = await request(
+
+      API +
+
+      '?action=public&_=' +
+
+      Date.now()
+
+    );
+
+    if (
+
+      !Array.isArray(result.pages) ||
+
+      !Array.isArray(result.disciplines)
+
+    ) {
+
+      throw Error('Catalogue invalide.');
+
+    }
+
+    const next = {};
+
+    for (const key of Object.keys(DATA)) {
+
+      next[key] = Array.isArray(result[key])
+
+        ? result[key].filter(
+            x => x && typeof x === 'object'
+          )
+
+        : [];
+
+    }
+
+    const snapshot = JSON.stringify(next);
+
+    const changed =
+
+      snapshot !== EAH_LAST_CATALOGUE ||
+
+      !automatic ||
+
+      EAH_PHOTO_ERROR;
+
+
+    /*
+     * Ne pas interrompre une fiche ouverte.
+     */
+
+    if (automatic && $('#dialog').open) {
+
+      return;
+
+    }
+
+
+    $('#syncStatus').textContent =
+      '● Catalogue EAH connecté — synchronisation automatique';
+
+    $('#syncStatus').className = 'success';
+
+
+    if (changed) {
+
+      const filters = Array.from(
+
+        app.querySelectorAll(
+          '.filters input,.filters select'
+        )
+
+      ).map(el => [el.name,el.value]);
+
+      DATA = next;
+
+      EAH_LAST_CATALOGUE = snapshot;
+
+      EAH_PHOTO_ERROR = false;
+
+      EAH_PHOTO_CACHE.clear();
+
+      applyVisuals();
+
+
+      /*
+       * Mise à jour des pages publiques sans
+       * interrompre les formulaires personnels NFC.
+       */
+
+      if (currentPage !== 'profil') {
+
+        route(false);
+
+        for (const [name,value] of filters) {
+
+          const el = Array.from(
+
+            app.querySelectorAll(
+              '.filters input,.filters select'
+            )
+
+          ).find(x => x.name === name);
+
+          if (el) {
+
+            el.value = value;
+
+            el.dispatchEvent(
+              new Event('input',{bubbles:true})
+            );
+
+            el.dispatchEvent(
+              new Event('change',{bubbles:true})
+            );
+
+          }
+
+        }
+
+      } else {
+
+        const header =
+          app.querySelector('.page-head');
+
+        if (header) {
+
+          header.replaceWith(pageHead('profil'));
+
+        }
+
+      }
+
+    }
+
+  } catch (error) {
+
+    $('#syncStatus').textContent =
+
+      'Connexion administrateur indisponible : ' +
+
+      error.message;
+
+    $('#syncStatus').className = 'error';
+
+  } finally {
+
+    loadingPublic = false;
+
+    $('#refreshBtn').disabled = false;
+
+  }
+
+};
+
+
+/************************************************************
+ * 8. STYLE DES NOUVEAUX VISUELS
+ ************************************************************/
+
+const EAH_IMAGE_STYLE = document.createElement('style');
+
+EAH_IMAGE_STYLE.textContent = `
+
+  .hero-photo,
+  .page-head img,
+  .media-photo img,
+  .feature img,
+  .dialog-image,
+  .blazon-card img,
+  .extra-block img,
+  .avatar {
+
+    object-fit:contain !important;
+
+    object-position:center !important;
+
+  }
+
+  .feature > div:only-child,
+  .page-head > div:only-child {
+
+    grid-column:1 / -1;
+
+  }
+
+  .eah-blazon-picture {
+
+    display:grid;
+
+    place-items:center;
+
+    min-height:130px;
+
+    margin-bottom:12px;
+
+  }
+
+  .eah-blazon-picture img {
+
+    width:125px;
+
+    height:125px;
+
+    object-fit:contain;
+
+    margin:0;
+
+  }
+
+  .eah-blazon-picture img:not([hidden]) + span {
+
+    display:none;
+
+  }
+
+  .eah-blazon-placeholder {
+
+    color:#91a9be;
+
+    font-size:11px;
+
+    padding:12px;
+
+    text-align:center;
+
+  }
+
+  @media(max-width:520px) {
+
+    .eah-blazon-picture {
+
+      min-height:80px;
+
+    }
+
+    .eah-blazon-picture img {
+
+      width:80px;
+
+      height:80px;
+
+    }
+
+  }
+
+`;
+
+document.head.append(EAH_IMAGE_STYLE);
+
+
+/************************************************************
+ * 9. ACTUALISATION MANUELLE
+ ************************************************************/
+
+$('#refreshBtn').onclick = () => {
+
+  loadPublic(false);
+
+};
+
+
+/************************************************************
+ * 10. ACTUALISATION AUTOMATIQUE
+ ************************************************************/
+
+setInterval(() => {
+
+  if (
+
+    !document.hidden &&
+
+    !$('#dialog').open &&
+
+    currentPage !== 'profil' &&
+
+    !app.querySelector('.filters :focus')
+
+  ) {
+
+    loadPublic(true);
+
+  }
+
+},30000);
+
+
+window.addEventListener('focus',() => {
+
+  if (
+
+    currentPage !== 'profil' &&
+
+    !$('#dialog').open
+
+  ) {
+
+    loadPublic(true);
+
+  }
+
+});
+
+
+/************************************************************
+ * 11. DEMARRAGE DU SITE
+ ************************************************************/
+
 route(false);
+
 loadPublic();
 
 </script>
