@@ -379,6 +379,1264 @@ function creditPanel7(t,v,r){const w=r.wallet||{balance:10,initial:10,purchased:
 function coachCredits7(t,v,r){const p=panel('Achats de crédits','Confirmez uniquement les paiements effectivement reçus. Une référence de règlement unique est requise.');for(const x of r.creditRequests||[]){const b=h('article','result');b.append(h('div','eyebrow',x.pack),h('h3','',x.name),h('p','',x.credits+' crédits · '+money7(x.price)+(x.month?' · '+x.month:'')),h('p','muted',dateLabel(x.date)));const f=h('form'),ref=field('Référence du paiement reçu','reference','text',true),confirmPay=check('Je confirme avoir reçu le paiement correspondant.','paid',true),msg=statusText(),ok=formButton('Valider le paiement et créditer');f.append(ref.label,confirmPay,ok,msg);f.onsubmit=async e=>{e.preventDefault();await decision('VALIDE');};async function decision(decision){if(DEMO){setMsg(msg,'Simulation : aucun crédit réel.');return;}ok.disabled=true;try{const data=await coachApi('coachCreditDecision',t,{id:x.id,decision,reference:ref.input.value,confirmed:f.elements.paid.checked});if(coachHere(t,v))showCoach(t,v,data);}catch(e){setMsg(msg,e.message,true);}finally{ok.disabled=false;}}b.append(f,btn('Refuser la demande',()=>{if(confirm('Refuser cette demande ?'))decision('REFUSE');},'btn secondary'));p.append(b);}if(!r.creditRequests?.length)p.append(empty('Aucun achat en attente.'));return p;}
 let personalPhoto7=null,personalPhotoPending8=null;
 function lazyPhoto7(t,v,r,container){if(DEMO||!r.hasPhoto||r.photo)return;const key=r.profile.id;if(personalPhoto7?.id===key&&personalPhoto7.photo){container.replaceChildren(portrait6(r.profile,personalPhoto7.photo));return;}const credential=session?.value;if(!personalPhotoPending8||personalPhotoPending8.id!==key||personalPhotoPending8.session!==credential){const job={id:key,session:credential};job.promise=memberApi('myPhoto',t,{},credential).finally(()=>{if(personalPhotoPending8===job)personalPhotoPending8=null;});personalPhotoPending8=job;}personalPhotoPending8.promise.then(x=>{if(here(t,v)&&session?.value===credential&&container.isConnected&&x.photo){personalPhoto7={id:key,photo:x.photo};container.replaceChildren(portrait6(r.profile,x.photo));}}).catch(()=>{});}
+if(DEMO){
+  demoMember5.seances[0].items[0].video='https://example.invalid/eah-demo.mp4';
+  DATA.disciplines=[{...DS[0],video:'https://example.invalid/eah-demo.mp4'}];
+  demoMember5.wallet={initial:10,purchased:0,spent:0,balance:10,orders:[]};
+
+  DATA.news=[{
+    id:'NEWS-DEMO',
+    title:'Une nouvelle saison de plongeon',
+    date:'2026-12-10',
+    description:'Actualité fictive : découverte du club et de la communauté. Les profils mentionnés sont des exemples.',
+    image:'spots.webp'
+  }];
+
+  DATA.shop=[{
+    id:'SHOP-DEMO',
+    title:'T-shirt EAH Diving (exemple)',
+    description:'Article fictif pour illustrer la boutique. Ajoutez votre véritable photo dans Google Sheets.',
+    price:25,
+    image:'',
+    sizes:['XS','S','M','L','XL']
+  },{
+    id:'SHOP-DEMO-2',
+    title:'Carte EAH Diving (exemple)',
+    description:'Exemple d’article sans taille.',
+    price:15,
+    image:'',
+    sizes:[]
+  }];
+
+  demoCoach.creditRequests=[{
+    id:'CR-DEMO',
+    name:'Alex Martin',
+    pack:'P5',
+    credits:5,
+    price:12,
+    date:'2026-12-10'
+  }];
+
+  DEMO_RESULTS.forEach((x,i)=>{
+    if(!x.anonymous){
+      x.id='DEMO-G'+i;
+      x.report=true;
+      x.likes={count:8+i,active:false};
+    }
+  });
+
+  DEMO_PEOPLE[0].awards=[
+    {name:'Bleu',discipline:'olympique'}
+  ];
+
+  demoMember5.profile.blazon='Bleu';
+
+  demoMember5.profile.awards=[
+    {name:'Bleu',discipline:'olympique'},
+    {name:'Vert',discipline:'freestyle'}
+  ];
+
+  demoCoach.badgeRequests=[{
+    id:'BZ-DEMO',
+    name:'Alex Martin',
+    blazon:'Rouge',
+    discipline:'olympique',
+    current:'Bleu',
+    criteria:'Exemple fictif : critères à définir dans Google Sheets.',
+    grades:[{
+      title:'Avant — 2½ saltos groupé',
+      code:'105C',
+      height:'3 m',
+      score:8.5,
+      parts:[9,9,8],
+      date:'2026-12-08'
+    }]
+  }];
+
+  DATA.spots=[{
+    name:'Côte méditerranéenne',
+    city:'Exemple',
+    region:'France',
+    description:'Exemple de fiche spot — illustration uniquement.',
+    image:'spots.webp'
+  }];
+
+  DATA.grading=GR;
+  DATA.population=[];
+
+  DATA.videos=[{
+    title:'Démonstration — plongeon olympique',
+    discipline:'olympique',
+    person:'Exemple fictif',
+    code:'105C',
+    height:'3 m',
+    description:'Exemple de fiche vidéo.',
+    image:'videos.webp',
+    url:''
+  }];
+
+  DATA.blazons=NAMES.map(name=>({
+    name,
+    criteriaByDiscipline:Object.fromEntries(
+      Object.keys(DISC_NAMES6).map(d=>[
+        d,
+        'Exemple de critère pour la démonstration — à renseigner dans Google Sheets.'
+      ])
+    )
+  }));
+
+  $('#status').textContent='APERÇU INTERACTIF · données fictives';
+  $('#status').className='demo-label';
+  $('#refresh').hidden=true;
+}
 
 
-if(DEMO){demoMember5.seances[0].items[0].video='https://example.invalid/eah-demo.mp4';DATA.disciplines=[{...DS[0],video:'https://example.invalid/eah-demo.mp4'}];demoMember5.wallet={initial:10,purchased:0,spent:0,balance:10,orders:[]};DATA.news=[{id:'NEWS-DEMO',title:'Une nouvelle saison de plongeon',date:'2026-12-10',description:'Actualité fictive : découverte du club et de la communauté. Les profils mentionnés sont des exemples.',image:'spots.webp'}];DATA.shop=[{id:'SHOP-DEMO',title:'T-shirt EAH Diving (exemple)',description:'Article fictif pour illustrer la boutique. Ajoutez votre véritable photo dans Google Sheets.',price:25,image:'',sizes:['XS','S','M','L','XL']},{id:'SHOP-DEMO-2',title:'Carte EAH Diving (exemple)',description:'Exemple d’article sans taille.',price:15,image:'',sizes:[]}];demoCoach.creditRequests=[{id:'CR-DEMO',name:'Alex Martin',pack:'P5',credits:5,price:12,date:'2026-12-10'}];DEMO_RESULTS.forEach((x,i)=>{if(!x.anonymous){x.id='DEMO-G'+i;x.report=true;x.likes={count:8+i,active:false};}});DEMO_PEOPLE[0].awards=[{name:'Bleu',discipline:'olympique'}];demoMember5.profile.blazon='Bleu';demoMember5.profile.awards=[{name:'Bleu',discipline:'olympique'},{name:'Vert',discipline:'freestyle'}];demoCoach.badgeRequests=[{id:'BZ-DEMO',name:'Alex Martin',blazon:'Rouge',discipline:'olympique',current:'Bleu',criteria:'Exemple fictif : critères à définir dans Google Sheets.',grades:[{title:'Avant — 2½ saltos groupé',code:'105C',height:'3 m',score:8.5,parts:[9,9,8],date:'2026-12-08'}]}];DATA.spots=[{name:'Côte méditerranéenne',city:'Exemple',region:'France',description:'Exemple de fiche spot — illustration uniquement.',image:'spots.webp'}];DATA.grading=GR;DATA.population=[];DATA.videos=[{title:'Démonstration — plongeon olympique',discipline:'olympique',person:'Exem
+/************************************************************
+ * EAH DIVING V9
+ * LANGUES — FRANÇAIS / ENGLISH / ESPAÑOL
+ ************************************************************/
+
+let language9='fr';
+let consent9='';
+
+try{
+  language9=localStorage.getItem('eah-language9')||'fr';
+  consent9=localStorage.getItem('eah-videos9')||'';
+}catch{}
+
+if(!['fr','en','es'].includes(language9)){
+  language9='fr';
+}
+
+const baseTranslations9={
+
+"Accueil":["Home","Inicio"],
+"Vidéos":["Videos","Vídeos"],
+"Blasons":["Badges","Insignias"],
+"Les blasons":["Badges","Insignias"],
+"Grading":["Grading","Evaluación"],
+"Population":["Community","Comunidad"],
+"Disciplines":["Disciplines","Disciplinas"],
+"Spots":["Locations","Lugares"],
+"Actualités":["News","Noticias"],
+"Boutique":["Shop","Tienda"],
+"Mon profil":["My profile","Mi perfil"],
+"Mon profil ↗":["My profile ↗","Mi perfil ↗"],
+"☰ Menu":["☰ Menu","☰ Menú"],
+"Langue":["Language","Idioma"],
+"Mentions légales":["Legal notice","Aviso legal"],
+"Confidentialité":["Privacy","Privacidad"],
+"Accès coach":["Coach access","Acceso entrenador"],
+"Contact":["Contact","Contacto"],
+
+"Site réalisé par EAH Conformité":[
+  "Website by EAH Conformité",
+  "Sitio creado por EAH Conformité"
+],
+
+"Explorer. Comprendre. Progresser.":[
+  "Explore. Understand. Progress.",
+  "Explorar. Comprender. Progresar."
+],
+
+"Au-delà de l’impact.":[
+  "Beyond the impact.",
+  "Más allá del impacto."
+],
+
+"La passion du plongeon. Les performances, les disciplines et une progression reconnue.":[
+  "A passion for diving. Performance, disciplines and recognised progress.",
+  "La pasión por los saltos. Rendimiento, disciplinas y progreso reconocido."
+],
+
+"L’UNIVERS DU PLONGEON":[
+  "THE WORLD OF DIVING",
+  "EL MUNDO DE LOS SALTOS"
+],
+
+"Explorer les disciplines ↗":[
+  "Explore disciplines ↗",
+  "Explorar disciplinas ↗"
+],
+
+"Comprendre le grading":[
+  "Understand grading",
+  "Comprender la evaluación"
+],
+
+"Quatre disciplines. Un même esprit.":[
+  "Four disciplines. One spirit.",
+  "Cuatro disciplinas. Un mismo espíritu."
+],
+
+"01 / LES DISCIPLINES":[
+  "01 / DISCIPLINES",
+  "01 / DISCIPLINAS"
+],
+
+"La maîtrise se mesure.":[
+  "Mastery can be measured.",
+  "El dominio se puede medir."
+],
+
+"Le départ, la phase aérienne et l’entrée à l’eau : une méthode commune pour comprendre et valoriser chaque performance.":[
+  "Takeoff, flight and entry: one method to understand and recognise every performance.",
+  "Despegue, vuelo y entrada: un método común para comprender y valorar cada actuación."
+],
+
+"Découvrir la méthode ↗":[
+  "Explore the method ↗",
+  "Descubrir el método ↗"
+],
+
+"Chaque étape compte.":[
+  "Every step counts.",
+  "Cada etapa cuenta."
+],
+
+"Onze blasons, du Blanc au Titan. Un parcours personnel et des critères de réussite.":[
+  "Eleven badges, from White to Titan. A personal journey with achievement criteria.",
+  "Once insignias, de Blanco a Titán. Un recorrido personal con criterios de logro."
+],
+
+"Explorer les blasons ↗":[
+  "Explore badges ↗",
+  "Explorar insignias ↗"
+],
+
+"Dernières vidéos":["Latest videos","Últimos vídeos"],
+"Découvrir ↗":["Discover ↗","Descubrir ↗"],
+"Plongeon olympique":["Olympic diving","Saltos olímpicos"],
+"Tremplin et plateforme":["Springboard and platform","Trampolín y plataforma"],
+"Grande hauteur":["Great height","Gran altura"],
+"Plongeon de grande hauteur":["High diving","Saltos de gran altura"],
+"Créativité et expression":["Creativity and expression","Creatividad y expresión"],
+"Saut de l’ange":["Swan dive","Salto del ángel"],
+"Amplitude et maîtrise":["Amplitude and control","Amplitud y control"],
+
+"Précision, technique et qualité d’entrée à l’eau.":[
+  "Precision, technique and quality of water entry.",
+  "Precisión, técnica y calidad de entrada al agua."
+],
+
+"Discipline de grande hauteur, avec préparation spécialisée.":[
+  "High diving with specialised preparation.",
+  "Saltos de gran altura con preparación especializada."
+],
+
+"Des pratiques distinctes mettant en valeur la créativité et le contrôle.":[
+  "Distinct practices showcasing creativity and control.",
+  "Prácticas distintas que destacan la creatividad y el control."
+],
+
+"Une figure emblématique valorisant l’extension et l’esthétique.":[
+  "An iconic dive emphasising extension and aesthetics.",
+  "Un salto emblemático que destaca la extensión y la estética."
+],
+
+"Vidéos de cette discipline ↗":[
+  "Videos of this discipline ↗",
+  "Vídeos de esta disciplina ↗"
+],
+
+"Les performances et les figures de la communauté.":[
+  "The community's performances and dives.",
+  "Las actuaciones y los saltos de la comunidad."
+],
+
+"Onze niveaux pour valoriser votre progression.":[
+  "Eleven levels to recognise your progress.",
+  "Once niveles para valorar tu progreso."
+],
+
+"Le grading":["Grading","La evaluación"],
+
+"Comprendre la méthode EAH et ses trois critères.":[
+  "Understand the EAH method and its three criteria.",
+  "Comprende el método EAH y sus tres criterios."
+],
+
+"Découvrez les plongeurs et les résultats validés.":[
+  "Discover divers and approved results.",
+  "Descubre los saltadores y los resultados validados."
+],
+
+"Quatre expressions du plongeon.":[
+  "Four expressions of diving.",
+  "Cuatro expresiones de los saltos."
+],
+
+"Les spots":["Locations","Lugares"],
+
+"Découvrez les paysages et lieux associés au plongeon.":[
+  "Discover landscapes and diving locations.",
+  "Descubre los paisajes y lugares asociados a los saltos."
+],
+
+"Votre passeport numérique EAH Diving.":[
+  "Your EAH Diving digital passport.",
+  "Tu pasaporte digital EAH Diving."
+],
+
+"Les dernières nouvelles de la communauté EAH.":[
+  "The latest news from the EAH community.",
+  "Las últimas noticias de la comunidad EAH."
+],
+
+"Les articles et accessoires EAH Diving.":[
+  "EAH Diving products and accessories.",
+  "Artículos y accesorios EAH Diving."
+],
+
+"Rechercher":["Search","Buscar"],
+"Par plongeur":["By diver","Por saltador"],
+"Par figure / code":["By dive / code","Por salto / código"],
+"Nom ou prénom":["First or last name","Nombre o apellido"],
+"Nom ou code du plongeon":["Dive name or code","Nombre o código del salto"],
+"Trouver une performance":["Find a performance","Buscar una actuación"],
+"Note minimale":["Minimum score","Nota mínima"],
+"Note maximale":["Maximum score","Nota máxima"],
+"Hauteur":["Height","Altura"],
+"Toutes les hauteurs":["All heights","Todas las alturas"],
+"Toutes les disciplines":["All disciplines","Todas las disciplinas"],
+"Profil et plongeons ↗":["Profile and dives ↗","Perfil y saltos ↗"],
+"Voir le profil ↗":["View profile ↗","Ver perfil ↗"],
+"PROFIL PUBLIC":["PUBLIC PROFILE","PERFIL PÚBLICO"],
+"PASSEPORT PUBLIC":["PUBLIC PASSPORT","PASAPORTE PÚBLICO"],
+"Plongeons gradés":["Graded dives","Saltos evaluados"],
+"Profil public":["Public profile","Perfil público"],
+"Profil privé":["Private profile","Perfil privado"],
+"Recherche en cours…":["Searching…","Buscando…"],
+"Recherche du profil…":["Loading profile…","Buscando perfil…"],
+"Aucun résultat correspondant.":["No matching results.","No hay resultados coincidentes."],
+"Voir plus de plongeons":["Show more dives","Ver más saltos"],
+"▶ Voir la vidéo":["▶ View video","▶ Ver vídeo"],
+"Ouvrir sur la plateforme ↗":["Open on platform ↗","Abrir en la plataforma ↗"],
+
+"Ce lien doit être ouvert sur sa plateforme d’origine.":[
+  "Open this link on its original platform.",
+  "Abre este enlace en su plataforma original."
+],
+
+"Préférences vidéo":["Video preferences","Preferencias de vídeo"],
+"Autoriser les vidéos externes":["Allow external videos","Permitir vídeos externos"],
+"Refuser les vidéos externes":["Decline external videos","Rechazar vídeos externos"],
+
+"Les lecteurs externes (YouTube, Vimeo et Google Drive) peuvent utiliser des traceurs. Votre choix est mémorisé sur cet appareil.":[
+  "External players (YouTube, Vimeo and Google Drive) may use trackers. Your choice is saved on this device.",
+  "Los reproductores externos (YouTube, Vimeo y Google Drive) pueden usar rastreadores. Tu elección se guarda en este dispositivo."
+],
+
+"Vidéo externe non chargée.":["External video not loaded.","Vídeo externo no cargado."],
+"Fermer":["Close","Cerrar"],
+"Connexion à mon espace":["Sign in to my account","Acceder a mi cuenta"],
+"Adresse e-mail":["Email address","Correo electrónico"],
+
+"Mot de passe (4 caractères minimum)":[
+  "Password (at least 4 characters)",
+  "Contraseña (mínimo 4 caracteres)"
+],
+
+"Me connecter":["Sign in","Iniciar sesión"],
+"Mot de passe oublié":["Forgot password","Olvidé mi contraseña"],
+"Mot de passe oublié ?":["Forgot password?","¿Olvidaste tu contraseña?"],
+"Créer un profil · 40 €":["Create a profile · €40","Crear un perfil · 40 €"],
+"Créer mon profil EAH":["Create my EAH profile","Crear mi perfil EAH"],
+"Code d’activation reçu":["Received activation code","Código de activación recibido"],
+"Code de récupération reçu":["Received recovery code","Código de recuperación recibido"],
+"Prénom":["First name","Nombre"],
+"Nom":["Last name","Apellido"],
+"Présentation":["About me","Presentación"],
+"Discipline":["Discipline","Disciplina"],
+"Mon compte":["My account","Mi cuenta"],
+"Tableau de bord":["Dashboard","Panel de control"],
+"Séances":["Training sessions","Sesiones"],
+"Informations":["Information","Información"],
+"Gradings":["Gradings","Evaluaciones"],
+"Historiques":["History","Historial"],
+"Mes crédits":["My credits","Mis créditos"],
+"Mes exercices à réaliser":["My exercises to complete","Mis ejercicios pendientes"],
+"Messages de mon coach":["Messages from my coach","Mensajes de mi entrenador"],
+"Mes demandes et mes notes":["My requests and scores","Mis solicitudes y notas"],
+"Actualiser":["Refresh","Actualizar"],
+"↻ Actualiser":["↻ Refresh","↻ Actualizar"],
+"Se déconnecter":["Sign out","Cerrar sesión"],
+"Informations personnelles":["Personal information","Información personal"],
+"Enregistrer le profil":["Save profile","Guardar perfil"],
+"Adresse e-mail et connexion":["Email and sign-in","Correo y acceso"],
+"Visibilité de mon profil":["My profile visibility","Visibilidad de mi perfil"],
+"Choisir public ou privé":["Choose public or private","Elegir público o privado"],
+
+"Public — profil, notes et vidéos autorisées":[
+  "Public — profile, scores and authorised videos",
+  "Público — perfil, notas y vídeos autorizados"
+],
+
+"Privé — date et note seulement pour les recherches de figures":[
+  "Private — only date and score in dive searches",
+  "Privado — solo fecha y nota en búsquedas de saltos"
+],
+
+"Soumettre un plongeon au grading":[
+  "Submit a dive for grading",
+  "Enviar un salto para evaluación"
+],
+
+"Soumettre un grading":[
+  "Submit a grading",
+  "Solicitar una evaluación"
+],
+
+"Connectez-vous pour soumettre votre plongeon.":[
+  "Sign in to submit your dive.",
+  "Inicia sesión para enviar tu salto."
+],
+
+"Décrivez votre figure. Le nom et le code se calculent automatiquement. Coût : 1 crédit.":[
+  "Describe your dive. Its name and code are calculated automatically. Cost: 1 credit.",
+  "Describe tu salto. El nombre y el código se calculan automáticamente. Coste: 1 crédito."
+],
+
+"Un crédit permet de soumettre un plongeon au grading.":[
+  "One credit lets you submit a dive for grading.",
+  "Un crédito permite enviar un salto para evaluación."
+],
+
+"15 critères. Une méthode commune.":[
+  "15 criteria. One shared method.",
+  "15 criterios. Un método común."
+],
+
+"Le critère le plus faible compte.":[
+  "The lowest criterion counts.",
+  "Cuenta el criterio más bajo."
+],
+
+"Présentation du grading":[
+  "About grading",
+  "Presentación de la evaluación"
+],
+
+"Découvrez le système de notation EAH en vidéo.":[
+  "Discover the EAH scoring system on video.",
+  "Descubre el sistema de puntuación EAH en vídeo."
+],
+
+"Insuffisant":["Insufficient","Insuficiente"],
+"Partiellement maîtrisé":["Partially mastered","Parcialmente dominado"],
+"Maîtrisé":["Mastered","Dominado"],
+"Agrandir la grille ↗":["Enlarge the grid ↗","Ampliar la tabla ↗"],
+"Critères de réussite":["Achievement criteria","Criterios de logro"],
+
+"Trajectoire / verticalité":[
+  "Trajectory / verticality",
+  "Trayectoria / verticalidad"
+],
+
+"Impulsion / détente / élévation":[
+  "Takeoff / spring / elevation",
+  "Impulso / extensión / elevación"
+],
+
+"Fixation / action des bras":[
+  "Arm set / action",
+  "Fijación / acción de brazos"
+],
+
+"Coordination / équilibre / stabilité":[
+  "Coordination / balance / stability",
+  "Coordinación / equilibrio / estabilidad"
+],
+
+"Qualité de l’élan / préparation si applicable":[
+  "Approach / preparation quality if applicable",
+  "Calidad de carrera / preparación si procede"
+],
+
+"Rotation / vitesse / contrôle":[
+  "Rotation / speed / control",
+  "Rotación / velocidad / control"
+],
+
+"Lignes / tenue / position du corps":[
+  "Lines / posture / body position",
+  "Líneas / postura / posición corporal"
+],
+
+"Fluidité / continuité / transitions":[
+  "Flow / continuity / transitions",
+  "Fluidez / continuidad / transiciones"
+],
+
+"Qualité de l’ouverture si applicable":[
+  "Opening quality if applicable",
+  "Calidad de apertura si procede"
+],
+
+"Repères dans l’espace":[
+  "Spatial awareness",
+  "Orientación espacial"
+],
+
+"Angle / axe d’entrée":[
+  "Entry angle / axis",
+  "Ángulo / eje de entrada"
+],
+
+"Alignement / contrôle final":[
+  "Alignment / final control",
+  "Alineación / control final"
+],
+
+"Position des bras":[
+  "Arm position",
+  "Posición de brazos"
+],
+
+"Position des jambes si applicable":[
+  "Leg position if applicable",
+  "Posición de piernas si procede"
+],
+
+"Propreté de l’entrée / éclaboussures si applicable":[
+  "Clean entry / splash if applicable",
+  "Limpieza de entrada / salpicaduras si procede"
+],
+
+"Taille":["Size","Talla"],
+"Demander la disponibilité":["Ask about availability","Consultar disponibilidad"],
+"Mon commentaire":["My comment","Mi comentario"],
+"✓ J’ai réussi":["✓ I succeeded","✓ Lo he conseguido"],
+"✕ Je n’ai pas réussi":["✕ I did not succeed","✕ No lo he conseguido"],
+"Enregistrer mon résultat":["Save my result","Guardar mi resultado"],
+"Terminer et archiver la séance":["Finish and archive session","Finalizar y archivar sesión"],
+"Marquer comme lu et archiver":["Mark as read and archive","Marcar como leído y archivar"],
+"Historique des séances":["Training history","Historial de sesiones"],
+"Historique des gradings":["Grading history","Historial de evaluaciones"],
+"Historique des informations":["Information history","Historial de información"],
+"Archiver le grading":["Archive grading","Archivar evaluación"],
+
+"EN ATTENTE":["PENDING","PENDIENTE"],
+"EN COURS":["IN PROGRESS","EN CURSO"],
+"VALIDE":["APPROVED","VALIDADO"],
+"REFUSE":["DECLINED","RECHAZADO"],
+"REUSSI":["SUCCESS","LOGRADO"],
+"NON REUSSI":["NOT SUCCESSFUL","NO LOGRADO"],
+
+"Blanc":["White","Blanco"],
+"Vert":["Green","Verde"],
+"Bleu":["Blue","Azul"],
+"Rouge":["Red","Rojo"],
+"Or":["Gold","Oro"],
+"Noir":["Black","Negro"],
+
+"Espace coach":["Coach area","Área de entrenador"],
+"Comptes et accès":["Accounts and access","Cuentas y acceso"],
+"Séances et informations":["Sessions and information","Sesiones e información"],
+"Demandes de grading":["Grading requests","Solicitudes de evaluación"],
+"Suivi des exercices":["Exercise tracking","Seguimiento de ejercicios"],
+"Achats de crédits":["Credit purchases","Compras de créditos"],
+"À compléter":["To be completed","Por completar"]
+
+};
+
+const translations9={
+  en:{},
+  es:{}
+};
+
+let translationLoad9=0;
+let lastTranslation9=0;
+
+
+/************************************************************
+ * CORRECTION ORTHOGRAPHIQUE
+ ************************************************************/
+
+function spelling9(s){
+
+  return String(s??'')
+    .replace(/\bBlazons\b/g,'Blasons')
+    .replace(/\bblazons\b/g,'blasons')
+    .replace(/\bBlazon\b/g,'Blason')
+    .replace(/\bblazon\b/g,'blason')
+    .replace(/\bBLAZONS\b/g,'BLASONS')
+    .replace(/\bBLAZON\b/g,'BLASON');
+
+}
+
+
+/************************************************************
+ * TRADUCTION DES TEXTES
+ ************************************************************/
+
+function translate9(value){
+
+  const s=String(value??'');
+
+  if(language9==='fr'||!s.trim()){
+    return s;
+  }
+
+  const t=s.trim();
+
+  const d=translations9[language9];
+
+  const i=language9==='en'?0:1;
+
+  const get=(o,k)=>
+    Object.hasOwn(o,k)?o[k]:undefined;
+
+  const direct=
+    get(d,t)||
+    get(baseTranslations9,t)?.[i]||
+    get(d,spelling9(t))||
+    get(baseTranslations9,spelling9(t))?.[i];
+
+  if(direct){
+    return s.replace(t,direct);
+  }
+
+  if(t.startsWith('EAH / ')){
+    return 'EAH / '+translate9(t.slice(6));
+  }
+
+  if(/^\d+ crédits disponibles$/.test(t)){
+
+    return t.replace(
+      ' crédits disponibles',
+      language9==='en'
+        ?' credits available'
+        :' créditos disponibles'
+    );
+
+  }
+
+  return s;
+
+}
+
+const textOriginal9=new WeakMap();
+
+const attrOriginal9=new WeakMap();
+
+let scheduled9=false;
+
+
+/************************************************************
+ * APPLICATION DE LA TRADUCTION
+ ************************************************************/
+
+function translateDom9(){
+
+  scheduled9=false;
+
+  document.documentElement.lang=language9;
+
+  const w=document.createTreeWalker(
+    document.body,
+    NodeFilter.SHOW_TEXT
+  );
+
+  while(w.nextNode()){
+
+    const n=w.currentNode;
+
+    const el=n.parentElement;
+
+    if(
+      !el||
+      el.closest(
+        'script,style,textarea,[data-no-translate]'
+      )
+    ){
+      continue;
+    }
+
+    const prior=textOriginal9.get(n);
+
+    const source=
+      prior&&n.nodeValue===prior.rendered
+        ?prior.source
+        :n.nodeValue;
+
+    const rendered=translate9(source);
+
+    textOriginal9.set(n,{
+      source,
+      rendered
+    });
+
+    if(n.nodeValue!==rendered){
+      n.nodeValue=rendered;
+    }
+
+  }
+
+  for(const el of document.querySelectorAll(
+    '[placeholder],[aria-label],[title]'
+  )){
+
+    const old=attrOriginal9.get(el)||{};
+
+    for(const k of [
+      'placeholder',
+      'aria-label',
+      'title'
+    ]){
+
+      if(!el.hasAttribute(k)){
+        continue;
+      }
+
+      const current=el.getAttribute(k);
+
+      const prior=old[k];
+
+      const source=
+        prior&&current===prior.rendered
+          ?prior.source
+          :current;
+
+      const rendered=translate9(source);
+
+      old[k]={
+        source,
+        rendered
+      };
+
+      if(current!==rendered){
+        el.setAttribute(k,rendered);
+      }
+
+    }
+
+    attrOriginal9.set(el,old);
+
+  }
+
+}
+
+function queueTranslate9(){
+
+  if(!scheduled9){
+
+    scheduled9=true;
+
+    requestAnimationFrame(translateDom9);
+
+  }
+
+}
+
+
+/************************************************************
+ * CHARGEMENT DES TRADUCTIONS GOOGLE SHEETS
+ ************************************************************/
+
+async function loadLanguage9(){
+
+  lastTranslation9=Date.now();
+
+  const l=language9;
+
+  const v=++translationLoad9;
+
+  if(l==='fr'||DEMO){
+
+    queueTranslate9();
+
+    return;
+
+  }
+
+  try{
+
+    const r=await request(
+      'translations',
+      null,
+      '&lang='+l
+    );
+
+    if(v!==translationLoad9){
+      return;
+    }
+
+    translations9[l]=Object.assign(
+      Object.create(null),
+      r.entries||{}
+    );
+
+    queueTranslate9();
+
+  }catch(e){
+
+    console.warn(
+      'Catalogue de traduction indisponible',
+      e.message
+    );
+
+  }
+
+}
+
+
+/************************************************************
+ * CHOIX ET MEMORISATION DE LA LANGUE
+ ************************************************************/
+
+function setLanguage9(l){
+
+  if(!['fr','en','es'].includes(l)){
+    return;
+  }
+
+  language9=l;
+
+  try{
+
+    localStorage.setItem(
+      'eah-language9',
+      l
+    );
+
+  }catch{}
+
+  queueTranslate9();
+
+  loadLanguage9();
+
+}
+
+
+/************************************************************
+ * MENTIONS LEGALES
+ ************************************************************/
+
+let legal9={};
+
+function legalPage9(){
+
+  app.append(head('mentions'));
+
+  const p=panel(
+    'Éditeur et responsable de publication',
+    'Emeric GOIN — EAH Conformité'
+  );
+
+  const fields=[
+
+    [
+      'Statut juridique',
+      'LEGAL_STATUT',
+      'À compléter'
+    ],
+
+    [
+      'Adresse professionnelle',
+      'LEGAL_ADRESSE',
+      'À compléter'
+    ],
+
+    [
+      'SIREN / RNE / RCS',
+      'LEGAL_SIREN',
+      'À compléter'
+    ],
+
+    [
+      'TVA intracommunautaire',
+      'LEGAL_TVA',
+      'À compléter selon le régime'
+    ],
+
+    [
+      'Téléphone',
+      'LEGAL_TEL',
+      'À compléter'
+    ],
+
+    [
+      'Adresse e-mail',
+      'LEGAL_EMAIL',
+      'goin.eah@gmail.com'
+    ],
+
+    [
+      'Hébergeur',
+      'LEGAL_HEBERGEUR',
+      'GitHub Pages — GitHub, Inc.'
+    ],
+
+    [
+      'Adresse de l’hébergeur',
+      'LEGAL_HEBERGEUR_ADRESSE',
+      '88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA'
+    ],
+
+    [
+      'Téléphone de l’hébergeur',
+      'LEGAL_HEBERGEUR_TEL',
+      'À compléter / vérifier'
+    ],
+
+    [
+      'Médiateur de la consommation',
+      'LEGAL_MEDIATEUR',
+      'À compléter avant les ventes aux particuliers'
+    ],
+
+    [
+      'Durée de conservation',
+      'LEGAL_CONSERVATION',
+      'À définir selon les finalités et obligations'
+    ]
+
+  ];
+
+  for(const [label,key,def] of fields){
+
+    const line=h('div','legal-line9');
+
+    line.append(
+      h('strong','',label),
+      h('span','',legal9[key]||def)
+    );
+
+    p.append(line);
+
+  }
+
+  p.append(
+    link(
+      'Site réalisé par EAH Conformité',
+      'https://eah-conformit.pages.dev/'
+    )
+  );
+
+  app.append(
+
+    p,
+
+    panel(
+      'Propriété intellectuelle et responsabilité',
+      'Les contenus ne peuvent être reproduits sans autorisation ou licence applicable. Le grading EAH est une évaluation interne. Les fiches de spots ne constituent ni une autorisation de sauter ni une garantie de sécurité.'
+    ),
+
+    panel(
+      'Conditions commerciales',
+      'Les demandes de compte et de crédits ne déclenchent pas de paiement bancaire automatique. La boutique permet une demande de disponibilité. Les conditions de vente, de livraison, de rétractation et de résiliation doivent être communiquées avant tout contrat payant.'
+    ),
+
+    panel(
+      'Données personnelles',
+      'Les données servent à gérer les comptes, les séances, les gradings et les crédits. Consultez la politique de confidentialité pour exercer vos droits.'
+    ),
+
+    link(
+      'Confidentialité',
+      '#confidentialite'
+    ),
+
+    btn(
+      'Préférences vidéo',
+      ()=>videoPrefs9(),
+      'btn secondary'
+    )
+
+  );
+
+}
+
+
+/************************************************************
+ * PREFERENCES VIDEO
+ ************************************************************/
+
+function videoPrefs9(){
+
+  const b=panel(
+    'Préférences vidéo',
+    'Les lecteurs externes (YouTube, Vimeo et Google Drive) peuvent utiliser des traceurs. Votre choix est mémorisé sur cet appareil.'
+  );
+
+  b.append(
+
+    btn(
+      'Autoriser les vidéos externes',
+      ()=>setVideoConsent9('yes')
+    ),
+
+    btn(
+      'Refuser les vidéos externes',
+      ()=>setVideoConsent9('no'),
+      'btn secondary'
+    )
+
+  );
+
+  const dialog=$('#video-prefs9');
+
+  dialog.replaceChildren(b);
+
+  if(!dialog.open){
+    dialog.showModal();
+  }
+
+  queueTranslate9();
+
+}
+
+const externalPlayers9=new Map();
+
+
+/************************************************************
+ * MEMORISATION DU CONSENTEMENT VIDEO
+ ************************************************************/
+
+function setVideoConsent9(value){
+
+  consent9=value;
+
+  try{
+
+    localStorage.setItem(
+      'eah-videos9',
+      value
+    );
+
+  }catch{}
+
+  $('#video-prefs9').close();
+
+  for(const [holder,draw] of externalPlayers9){
+
+    if(holder.isConnected){
+
+      draw();
+
+    }else{
+
+      externalPlayers9.delete(holder);
+
+    }
+
+  }
+
+  queueTranslate9();
+
+}
+
+
+/************************************************************
+ * AFFICHAGE DIRECT DES LECTEURS VIDEO
+ ************************************************************/
+
+function mountExternal9(holder,frame){
+
+  for(const k of externalPlayers9.keys()){
+
+    if(
+      !k.isConnected&&
+      k.dataset.mounted9==='yes'
+    ){
+
+      externalPlayers9.delete(k);
+
+    }
+
+  }
+
+  const draw=()=>{
+
+    holder.replaceChildren();
+
+    if(consent9==='yes'){
+
+      holder.append(frame());
+
+    }else{
+
+      holder.append(
+
+        h(
+          'p',
+          'muted small',
+          'Vidéo externe non chargée.'
+        ),
+
+        btn(
+          'Préférences vidéo',
+          videoPrefs9,
+          'btn secondary'
+        )
+
+      );
+
+    }
+
+  };
+
+  externalPlayers9.set(
+    holder,
+    draw
+  );
+
+  draw();
+
+  setTimeout(()=>{
+
+    if(holder.isConnected){
+
+      holder.dataset.mounted9='yes';
+
+    }
+
+  },0);
+
+  if(!consent9){
+
+    setTimeout(()=>{
+
+      if(
+        holder.isConnected&&
+        !consent9&&
+        !$('#video-prefs9').open
+      ){
+
+        videoPrefs9();
+
+      }
+
+    },0);
+
+  }
+
+}
+
+
+/************************************************************
+ * ACCES AU GRADING DEPUIS LE SITE PUBLIC
+ ************************************************************/
+
+function gradingEntry9(){
+
+  personalState.tab='grading';
+
+  location.hash='#profil';
+
+}
+
+
+/************************************************************
+ * INITIALISATION EAH DIVING V9
+ ************************************************************/
+
+function init9(){
+
+  const sel=$('#language9');
+
+  sel.value=language9;
+
+  sel.onchange=()=>{
+
+    setLanguage9(sel.value);
+
+  };
+
+  $('#prefs9').onclick=videoPrefs9;
+
+  new MutationObserver(
+    queueTranslate9
+  ).observe(document.body,{
+
+    subtree:true,
+
+    childList:true,
+
+    characterData:true,
+
+    attributes:true,
+
+    attributeFilter:[
+      'placeholder',
+      'aria-label',
+      'title'
+    ]
+
+  });
+
+  queueTranslate9();
+
+  loadLanguage9();
+
+}
+
+
+/************************************************************
+ * LANCEMENT DU SITE
+ ************************************************************/
+
+init9();
+
+restoreCatalogue();
+
+route(false);
+
+sync();
+
+
+/************************************************************
+ * SYNCHRONISATION AUTOMATIQUE GOOGLE SHEETS
+ ************************************************************/
+
+setInterval(()=>{
+
+  if(
+
+    !document.hidden&&
+
+    !$('#modal').open&&
+
+    !['profil','coach'].includes(page)&&
+
+    (
+      !app.querySelector('.filters :focus')||
+
+      ['actualites','boutique'].includes(page)
+    )
+
+  ){
+
+    sync();
+
+  }
+
+},20000);
+
+
+/************************************************************
+ * ACTUALISATION AU RETOUR SUR LE SITE
+ ************************************************************/
+
+window.addEventListener('focus',()=>{
+
+  if(
+
+    !['profil','coach'].includes(page)&&
+
+    !$('#modal').open
+
+  ){
+
+    sync();
+
+  }
+
+});
+
+</script>
+
+</body>
+
+</html>
